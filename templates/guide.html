@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+{% verbatim %}
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>나침반 사용설명서</title>
+<meta name="description" content="입시 나침반과 직업 나침반 웹사이트의 사용설명서입니다. 공통, 1학년, 2·3학년, 담임선생님별로 할 수 있는 일과 메뉴 위치, 단계별 사용법, 자주 하는 실수를 정리했습니다. 맨 위의 역할별 기능 지도에서 누가 어떤 탭을 쓰는지 한눈에 볼 수 있습니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@500;700&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* VOICE everyday guide for teachers and students: calm, clear, concrete
+   IDEA a folded school handbook with a coloured tab for each reader
+   PICTURE the role × tab map: which reader uses which of the 11 tabs
+   COLOUR white ground, deep sea ink, compass sky blue field, coral for warnings
+   TYPE IBM Plex Sans KR for headings, Noto Sans KR for text
+   LAYOUT sky band with title + map; reader tabs; one reader's guide at a time */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1620);--ink:light-dark(#0f2a3d,#e4edf4);--mut:light-dark(#4b6275,#9fb3c4);--sky:light-dark(#0369a1,#5cc3f5);--field:light-dark(#e3f3fc,#102838);--line:light-dark(#cfe0ea,#24394a);--card:light-dark(#f6fafc,#11212e);--warn:light-dark(#c2410c,#ff9a76);--warnbg:light-dark(#fff1ea,#2b1810);--ok:light-dark(#047857,#5ee0b0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2,h3{font-family:"IBM Plex Sans KR","Noto Sans KR",sans-serif;line-height:1.2;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px)}
+h2{font-size:clamp(24px,3vw,30px);margin:8px 0 12px}
+h3{font-size:19px;margin:28px 0 10px}
+p{margin:0 0 12px}
+a{color:var(--sky)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.top{background:var(--field)}
+.lead{font-size:17px;max-width:62ch;color:var(--ink);margin-top:14px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px;margin:22px 0 26px}
+.fact{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px}
+.fact b{display:block;font-size:16px;margin-bottom:2px}
+.mapbox{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;overflow-x:auto}
+.map{border-collapse:collapse;width:100%;min-width:620px;font-size:14.5px}
+.map th,.map td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+.map th:first-child,.map td:first-child{text-align:left;white-space:normal}
+.map thead th{font-weight:700;font-size:14px;cursor:pointer}
+.map thead th:hover{color:var(--sky)}
+.map td small{display:block;color:var(--mut);font-size:13px}
+.d{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--sky);vertical-align:middle}
+.d.o{background:transparent;border:2px solid var(--sky)}
+.d.l{background:var(--warn);border-radius:3px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;color:var(--mut);margin-top:10px}
+.legend span{display:flex;align-items:center;gap:6px}
+nav.roles{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.rolebar{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);max-width:1280px;margin:0 auto}
+.rolebar a{flex:none;text-decoration:none;color:var(--ink);font-weight:700;font-size:15px;padding:10px 16px;border-radius:999px;border:1px solid var(--line);min-height:44px;display:flex;align-items:center}
+.rolebar a[aria-current=page]{background:var(--sky);color:var(--bg);border-color:var(--sky)}
+.rolebar a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+section.view{display:none}
+section.view.on{display:block}
+.intro{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:start}
+.can{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.can ul{margin:6px 0 0;padding-left:20px}
+.path{display:inline-block;background:var(--field);color:var(--ink);border-radius:6px;padding:1px 8px;font-size:15px;font-weight:500;white-space:normal}
+ol.steps{list-style:none;counter-reset:s;padding:0;margin:10px 0 18px}
+ol.steps>li{counter-increment:s;position:relative;padding:2px 0 14px 46px}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--sky);color:var(--bg);font-weight:700;display:grid;place-items:center;font-size:15px}
+ol.steps>li::after{content:"";position:absolute;left:15px;top:36px;bottom:2px;width:2px;background:var(--line)}
+ol.steps>li:last-child::after{display:none}
+.case{border-left:4px solid var(--sky);background:var(--card);padding:14px 18px;border-radius:0 12px 12px 0;margin:14px 0 20px}
+.case b.t{display:block;margin-bottom:4px}
+.warn{background:var(--warnbg);border-radius:12px;padding:14px 18px;margin:16px 0}
+.warn b.t{color:var(--warn);display:block;margin-bottom:6px}
+.warn ul,.tips ul{margin:0;padding-left:20px}
+.warn li,.tips li{margin-bottom:6px}
+.tips{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:16px 0}
+.tips b.t{color:var(--ok);display:block;margin-bottom:6px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.tbl{overflow-x:auto;margin:10px 0 18px}
+table.t{border-collapse:collapse;width:100%;font-size:15px}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.t th{font-size:14px;color:var(--mut);font-weight:700}
+code{font-size:14px;background:var(--field);padding:1px 6px;border-radius:5px}
+.badge{display:inline-block;font-size:13px;font-weight:700;border-radius:999px;padding:1px 9px;margin-right:4px;border:1px solid var(--line)}
+footer{border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+@media(max-width:820px){.intro,.grid2{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table.t{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td::before{content:attr(data-l);display:block;font-size:13px;color:var(--mut)}}
+@media print{nav.roles{display:none}section.view{display:block!important;page-break-before:always}}
+.super-nav{background:linear-gradient(135deg,#060a14 0%,#0d1320 100%);border-bottom:1px solid rgba(255,255,255,0.08);padding:0 16px}
+.super-nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;height:46px;overflow-x:auto}
+.super-nav-logo{display:flex;align-items:center;gap:8px;margin-right:28px;text-decoration:none;flex:none}
+.super-nav-logo span:first-child{font-size:22px}
+.super-nav-logo span:last-child{font-weight:800;font-size:16px;background:linear-gradient(90deg,#38bdf8,#818cf8,#f472b6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.super-nav-links{display:flex;gap:2px}
+.super-nav-link{display:flex;align-items:center;gap:6px;padding:12px 18px;color:#64748b;font-size:13px;font-weight:700;text-decoration:none;border-bottom:2px solid transparent;white-space:nowrap}
+.super-nav-link:hover{color:#94a3b8}
+.super-nav-link.active{color:#38bdf8;border-bottom-color:#38bdf8;background:rgba(56,189,248,0.05)}
+@media(max-width:640px){.super-nav-link{padding:12px 10px;font-size:11px}.super-nav-logo{margin-right:12px}}
+@media print{.super-nav{display:none}}
+</style>
+</head>
+<body>
+<nav class="super-nav"><div class="super-nav-inner">
+ <a class="super-nav-logo" href="/"><span>🧭</span><span>나침반</span></a>
+ <div class="super-nav-links">
+  <a class="super-nav-link" href="/"><span class="nav-emoji">🎓</span> 입시 나침반</a>
+  <a class="super-nav-link" href="/career/"><span class="nav-emoji">💼</span> 직업 나침반</a>
+  <a class="super-nav-link active" href="/guide/"><span class="nav-emoji">📖</span> 사용설명서</a>
+ </div></div></nav>
+<header class="band top">
+ <div class="wrap">
+  <h1>나침반 사용설명서</h1>
+  <p class="lead">나침반은 <b>입시 나침반</b>(첫 화면, 탭)과 <b>직업 나침반</b>(<code>/career/</code>, 직업 20개) 두 사이트로 되어 있습니다. 로그인은 딱 두 가지, 학생의 <b>내 프로필</b>(학번+비밀번호)과 선생님의 <b>담임 비밀번호</b>뿐입니다. 아래 지도에서 내 역할 칸을 누르면 그 사람용 안내로 바로 갑니다.</p>
+  <div class="facts">
+   <div class="fact"><b>학생 데이터는 내 브라우저에만</b>프로필, 성적, 내신 로드맵은 그 컴퓨터·그 브라우저에만 저장됩니다. 다른 기기에서는 보이지 않습니다.</div>
+   <div class="fact"><b>선생님께 전달되는 건 한 가지</b>학생이 프로필에서 <span class="path">📋 상담 기록 저장</span>을 눌렀을 때만 학급현황에 나타납니다.</div>
+   <div class="fact"><b>담임 비밀번호 하나로 두 탭</b>학급현황에서 로그인하면 상담 도우미도 함께 열립니다.</div>
+  </div>
+  <div class="mapbox" aria-label="역할별 기능 지도">
+   <table class="map">
+    <thead><tr><th scope="col">탭 (화면 위 메뉴)</th><th scope="col" data-go="grade1">1학년</th><th scope="col" data-go="grade23">2·3학년</th><th scope="col" data-go="teacher">담임</th></tr></thead>
+    <tbody id="mapBody"></tbody>
+   </table>
+   <div class="legend"><span><i class="d"></i>주로 쓰는 탭</span><span><i class="d o"></i>가끔 참고</span><span><i class="d l"></i>담임 비밀번호 필요</span></div>
+  </div>
+ </div>
+</header>
+
+<nav class="roles" aria-label="사용자별 가이드">
+ <div class="rolebar" id="rolebar">
+  <a href="#common">공통</a><a href="#grade1">1학년</a><a href="#grade23">2·3학년</a><a href="#teacher">담임선생님</a>
+ </div>
+</nav>
+
+<main class="band"><div class="wrap">
+
+<!-- ========== 공통 ========== -->
+<section class="view" id="v-common">
+ <div class="intro">
+  <div>
+   <h2>모두가 알아야 할 기본 사용법</h2>
+   <p>주소는 <b>nacheemban.onrender.com</b> 입니다. 화면 맨 위 회색 메뉴에서 <span class="path">🎓 입시 나침반</span>과 <span class="path">💼 직업 나침반</span>을 오갈 수 있습니다. 무료 서버라서 한동안 아무도 접속하지 않으면 잠들어 있다가, 첫 접속 때 30초~1분쯤 걸릴 수 있어요. 하얀 화면이 떠도 조금 기다리면 열립니다.</p>
+  </div>
+  <div class="can"><b>모든 사용자가 할 수 있는 일</b>
+   <ul><li>회원가입 없이 과목·학과·대학·직업 탐색</li><li>학번으로 내 프로필 만들기</li><li>결과 화면 인쇄·PDF 저장</li><li>챗봇에게 질문하기</li></ul></div>
+ </div>
+
+ <h3>입시 나침반의 주요 탭 한눈에 보기</h3>
+ <div class="tbl"><table class="t stack">
+  <thead><tr><th>탭</th><th>무엇을 하나요</th><th>로그인</th></tr></thead>
+  <tbody id="tabBody"></tbody>
+ </table></div>
+
+ <h3>내 프로필 만들기 (처음 한 번)</h3>
+ <ol class="steps">
+  <li><span class="path">🔐 내 프로필</span> 탭을 누르고 <span class="path">처음이에요</span>를 누릅니다.</li>
+  <li><b>학번 5자리</b>를 넣습니다. 학번은 학년 1자리 + 반 2자리 + 번호 2자리예요. 예를 들어 2학년 3반 7번이면 <code>20307</code>.</li>
+  <li>비밀번호(4자리 이상)를 두 번, 이름을 넣고 <span class="path">가입하기</span>.</li>
+  <li>다음부터는 학번과 비밀번호만 넣고 <span class="path">로그인</span>.</li>
+ </ol>
+ <p>로그인하면 서브탭 4개가 보입니다. <span class="path">📋 내 정보</span>(등급·희망학과·목표대학 요약과 권장 선택과목), <span class="path">📊 성적 추이</span>(시험별 평균등급 기록과 그래프), <span class="path">📝 상담일지</span>(진로상담·목표설정 같은 분류로 내 생각 기록), <span class="path">✏️ 수정</span>(기본 정보 고치기).</p>
+
+ <div class="warn"><b class="t">자주 하는 실수</b><ul>
+  <li><b>학번을 4자리로 쓰는 경우.</b> <code>2307</code>처럼 쓰면 사이트가 "2학년 30반 7번"으로 읽어서 담임선생님 화면에 안 나옵니다. 꼭 5자리로.</li>
+  <li><b>집에서 만든 프로필이 학교 컴퓨터에 없다.</b> 정상입니다. 데이터는 서버가 아니라 만든 그 브라우저에만 저장돼요. 한 기기(내 휴대폰 등)를 정해서 계속 쓰세요.</li>
+  <li><b>비밀번호 찾기는 없습니다.</b> 잊으면 새로 가입해야 하고 기록도 처음부터예요. 비밀번호는 따로 적어 두세요.</li>
+  <li><b>공용 컴퓨터에서는 꼭 로그아웃.</b> 오른쪽 위 <span class="path">🔓 로그아웃</span>을 누르지 않으면 다음 사람이 내 정보를 볼 수 있습니다. 브라우저 기록을 지우면 데이터도 사라져요.</li>
+ </ul></div>
+
+ <h3>대학 옆 배지 읽는 법</h3>
+ <p>내 평균등급이 설정되어 있으면(프로필에 등급 입력, 또는 <span class="path">📚 과목 → 학과</span>의 등급 슬라이더) 대학 목록에 배지가 붙고 합격 가능성이 높은 대학이 위로 올라옵니다. 기준은 합격자 평균등급과 내 등급의 차이입니다.</p>
+ <div class="tbl"><table class="t">
+  <thead><tr><th>배지</th><th>뜻</th><th>예: 내 등급 2.8일 때</th></tr></thead>
+  <tbody>
+   <tr><td><span class="badge">✅ 안정</span></td><td>합격자 평균보다 1등급 이상 여유</td><td>합격자 평균 3.8 이상</td></tr>
+   <tr><td><span class="badge">🔶 적정</span></td><td>0.3~1등급 여유</td><td>합격자 평균 3.1~3.8</td></tr>
+   <tr><td><span class="badge">🔺 도전</span></td><td>합격선 근처(±0.3)</td><td>합격자 평균 2.5~3.1</td></tr>
+   <tr><td><span class="badge">⬆ 상향</span></td><td>합격자 평균보다 내 등급이 낮음</td><td>합격자 평균 2.5보다 좋음</td></tr>
+  </tbody></table></div>
+
+ <h3>챗봇에게 잘 묻는 법</h3>
+ <p><span class="path">💬 챗봇</span>은 AI가 아니라 사이트에 들어 있는 101개 대학 자료를 규칙대로 찾아 주는 검색 도우미예요. 그래서 <b>숫자(내신), 학과, 지역</b>을 한 문장에 넣을수록 정확합니다.</p>
+ <div class="grid2">
+  <div class="tips"><b class="t">이렇게 물으면 잘 알아들어요</b><ul><li>내신 2.8 간호학과 제주 지원 가능한 대학</li><li>수능최저 없는 서울 학종</li><li>의예과 합격 등급 알려줘</li><li>학종이 뭐야 / 지역인재전형 설명해줘</li><li>(이어서) 그 대학 면접 있어?</li></ul></div>
+  <div class="warn" style="margin:16px 0"><b class="t">이렇게 물으면 헤매요</b><ul><li>"나 어디 가?" (등급·학과가 없음)</li><li>"요즘 뜨는 거" (기준이 없음)</li><li>정시·수능 점수 질문 (자료는 수시 학생부종합 중심)</li></ul></div>
+ </div>
+
+ <h3>인쇄하고 PDF로 저장하기</h3>
+ <p><span class="path">📚 과목 → 학과</span>와 <span class="path">🎯 학과 → 과목·전략</span> 결과 위에 <span class="path">🖨️ 인쇄</span>, <span class="path">📄 PDF 저장</span> 버튼이 있습니다. PDF 저장은 인쇄 창에서 "대상"을 <b>PDF로 저장</b>으로 바꾸면 됩니다. 상담 때 가져가기 좋아요.</p>
+
+ <div class="warn"><b class="t">꼭 기억하기</b><ul><li>사이트의 대학 정보는 2027학년도 학생부종합전형 자료를 기준으로 한 <b>참고용</b>입니다. 실제 지원 전에는 반드시 대학 모집요강을 직접 확인하세요.</li><li>대학 목록은 기회균형·농어촌 같은 특별전형을 빼고 보여 줍니다.</li></ul></div>
+</section>
+
+<!-- ========== 1학년 ========== -->
+<section class="view" id="v-grade1">
+ <div class="intro">
+  <div>
+   <h2>1학년: 꿈을 찾고, 2학년 과목을 고르는 해</h2>
+   <p>1학년은 아직 선택과목이 없어서 대학 합격 가능성보다 <b>"나는 무엇에 관심이 있지? 그러려면 2학년 때 무슨 과목을 들어야 하지?"</b>를 찾는 게 목표예요. 아래 순서대로 해 보세요.</p>
+  </div>
+  <div class="can"><b>1학년이 주로 쓰는 곳</b><ul><li>💼 직업 나침반 (/career/)</li><li>🧭 직업나침반 탭</li><li>🔬 과목 시뮬레이터</li><li>🎯 학과 → 과목·전략</li><li>🔐 내 프로필, 📈 내신 로드맵</li></ul></div>
+ </div>
+
+ <h3>추천 순서</h3>
+ <ol class="steps">
+  <li><b>직업부터 둘러보기.</b> 맨 위 메뉴 <span class="path">💼 직업 나침반</span> → <span class="path">대시보드</span>에서 직업 20개(IT/테크, 의료/보건, 교육/공공, 경영/금융, 법/사회, 크리에이티브)를 봅니다. 직업 카드를 누르면 하는 일, 하루 일과, 연봉, 적성 체크리스트, 미래 전망, 관련 과목·전공이 나와요.</li>
+  <li><b>과목과 직업 연결하기.</b> 같은 사이트의 <span class="path">📐 과목 연결</span>에서 "이 과목, 왜 배우는 거예요?"에 대한 답, 즉 그 과목이 필요한 직업을 볼 수 있습니다. <span class="path">🗺️ 경로 탐색</span>은 고등학교 공부 → 대학 전공 → 직업 길을 한 줄로 보여 줍니다.</li>
+  <li><b>학과 찾기.</b> 입시 나침반의 <span class="path">🧭 직업나침반</span> 탭에서 학과 65개를 계열별로 검색해, 학과마다 직업군, 취업·초봉·전망 수준, 대표 직업을 확인합니다.</li>
+  <li><b>2학년 선택과목 미리 맞춰 보기.</b> <span class="path">🔬 과목 시뮬레이터</span>에서 들을까 고민 중인 과목을 눌러 보세요. 서울대·연세대·고려대·성균관대·한양대가 함께 낸 <b>공식 권장과목</b>과 비교해 <b>핵심과목 이수율</b>을 알려 줍니다.</li>
+  <li><b>학과별 전략 확인.</b> <span class="path">🎯 학과 → 과목·전략</span>에서 희망 학과를 누르면 권장 선택과목(★ 핵심), 전형 전략, 학년별 공부 로드맵이 나옵니다. 인쇄해서 과목 선택 상담 때 가져가세요.</li>
+  <li><b>기록 시작하기.</b> <span class="path">🔐 내 프로필</span>에 가입하고, 시험이 끝날 때마다 <span class="path">📊 성적 추이</span>에 평균등급을 적어 두세요. <span class="path">📈 내신 로드맵</span>은 1학년 공통과목(공통국어1·2, 공통수학1·2 등)이 자동으로 들어가 있어 등급만 넣으면 학기 평균이 계산됩니다.</li>
+ </ol>
+
+ <div class="case"><b class="t">사례: 간호사가 꿈인 1학년 지우</b>
+  지우는 직업 나침반에서 <b>간호사</b> 카드를 열어 하는 일과 적성 체크리스트를 확인했어요. 그다음 과목 시뮬레이터에서 <b>생명과학Ⅱ, 화학Ⅱ, 확률과통계</b>를 눌렀더니 "간호보건 분야"에 <b>✓ 핵심 생명과학Ⅱ</b>와 함께 <b>✗ 핵심 미이수 미적분Ⅱ</b>가 떴고, 핵심과목 이수율은 1/2 ⚠️였습니다. 지우는 "간호학과도 미적분Ⅱ를 핵심으로 보는 대학이 있구나"를 알게 되었고, 미적분Ⅱ를 추가하자 ✅ 완벽으로 바뀌었어요. 마지막으로 학과 → 과목·전략에서 간호학과 가이드를 PDF로 저장해 담임선생님과의 과목 상담에 가져갔습니다.</div>
+
+ <div class="warn"><b class="t">1학년이 자주 하는 실수</b><ul>
+  <li><b>내신 로드맵 1학년 칸에 과목을 추가하려고 한다.</b> 1학년 과목은 학교 공통과목으로 고정돼 있어서 추가 버튼이 없어요. 등급 칸만 채우면 됩니다.</li>
+  <li><b>매칭률 100%가 아니면 그 학과에 못 간다고 생각한다.</b> 매칭률과 이수율은 "얼마나 잘 맞는지"를 보여 주는 참고 지표예요. 과목 선택은 학교 교육과정과 담임선생님 상담으로 최종 결정하세요.</li>
+  <li><b>대학 합격 배지에 너무 일찍 매달린다.</b> 1학년 성적만으로는 아직 변동이 커요. 지금은 학과와 과목 연결에 집중하세요.</li>
+ </ul></div>
+</section>
+
+<!-- ========== 2·3학년 ========== -->
+<section class="view" id="v-grade23">
+ <div class="intro">
+  <div>
+   <h2>2·3학년: 내 성적으로 갈 수 있는 대학을 좁히는 해</h2>
+   <p>선택과목과 성적이 쌓이기 시작했으니, 이제는 <b>"내 등급과 과목으로 어느 대학·전형이 현실적인가"</b>를 보는 단계예요. 담임선생님 상담 전에 <b>상담 기록 저장</b>까지 해 두면 상담이 훨씬 빨라집니다.</p>
+  </div>
+  <div class="can"><b>2·3학년이 주로 쓰는 곳</b><ul><li>📈 내신 로드맵 (선택과목 직접 추가)</li><li>📚 과목 → 학과 + 등급 슬라이더</li><li>🎯 학과 → 과목·전략 + 지역 필터</li><li>💬 챗봇</li><li>🔐 내 프로필 → 📋 상담 기록 저장</li></ul></div>
+ </div>
+
+ <h3>1. 내신 로드맵에 내 선택과목 넣기</h3>
+ <ol class="steps">
+  <li><span class="path">📈 내신 로드맵</span>을 열면 1학년(공통과목), 2학년(2-1, 2-2), 3학년(3-1) 표가 있습니다.</li>
+  <li>2학년·3학년 표 아래 학기별 입력칸(예: <code>2-1:</code>)에 과목명을 쓰고 <span class="path">+</span>를 누릅니다. 학기마다 다른 과목도 따로 넣을 수 있어요. 잘못 넣은 과목은 이름 옆 <span class="path">✕</span>로 지웁니다.</li>
+  <li>각 칸에 등급을 넣으면 학기별 평균, 전체 평균, 등급 추이 그래프가 바로 바뀝니다.</li>
+  <li>맨 아래 <span class="path">📥 JSON 내보내기</span>로 파일을 받아 두면, 기기를 바꾸거나 기록이 지워졌을 때 <span class="path">📤 JSON 불러오기</span>로 되살릴 수 있어요.</li>
+ </ol>
+
+ <h3>2. 내 등급으로 대학 찾기</h3>
+ <ol class="steps">
+  <li><span class="path">📚 과목 → 학과</span>에서 내가 듣는(또는 들을) 선택과목을 누릅니다. 관련 학과가 매칭률과 함께 나타나요.</li>
+  <li><span class="path">📊 내 평균등급으로 필터링</span> 슬라이더를 내 등급(1.0~6.5)에 맞춥니다. 프로필에 등급을 넣어 두었다면 자동으로 맞춰져요.</li>
+  <li>권역 버튼(전체, 서울, 경인, 강원, 충청, 호남, 대경, 동남, 제주)으로 지역을 고르고, 대학 이름을 눌러 전형별 모집인원·전형방법·면접·수능최저·경쟁률을 펼쳐 봅니다. ● 표시는 학과별 자료가 있는 경우예요.</li>
+  <li>특정 학과가 정해졌다면 <span class="path">🎯 학과 → 과목·전략</span>에서 학과를 고르세요. 그 학과를 뽑는 전형만 추려서 보여 줍니다.</li>
+ </ol>
+
+ <div class="case"><b class="t">사례: 컴퓨터공학을 생각하는 2학년 서연 (내신 2.8)</b>
+  서연은 과목 → 학과에서 <b>미적분Ⅱ, 확률과통계, 인공지능기초, 정보과학</b>을 눌렀어요. 컴퓨터공학/SW와 인공지능학과가 높은 매칭률로 위에 올라왔습니다. 슬라이더를 2.8에 맞추고 권역을 <b>제주</b>와 <b>호남</b>으로 바꿔 가며 ✅안정·🔶적정 대학을 메모했고, 챗봇에 "내신 2.8 컴퓨터공학 수능최저 없는 대학"을 물어 한 번 더 확인했어요. 그다음 프로필의 희망학과에 "컴퓨터공학", 목표대학을 적고 <b>📋 상담 기록 저장</b>을 눌렀습니다. 다음 날 담임선생님은 학급현황에서 서연의 등급, 희망학과, 지원 가능 대학을 이미 보고 상담을 시작할 수 있었어요.</div>
+
+ <h3>3. 담임선생님께 상담 기록 보내기</h3>
+ <ol class="steps">
+  <li><span class="path">🔐 내 프로필</span> 로그인 → <span class="path">✏️ 수정</span>에서 현재 평균등급, 희망학과, 목표대학을 채우고 저장.</li>
+  <li>오른쪽 위 초록색 <span class="path">📋 상담 기록 저장</span>을 누릅니다. "✅ 상담 기록이 저장되었습니다"가 뜨면 끝.</li>
+  <li>성적이나 희망학과가 바뀌면 다시 누르세요. 같은 학번 기록이 새것으로 바뀝니다.</li>
+ </ol>
+
+ <div class="warn"><b class="t">2·3학년이 자주 하는 실수</b><ul>
+  <li><b>상담 기록 저장을 안 누르고 "선생님이 보셨겠지" 한다.</b> 프로필은 내 브라우저에만 있어서, 저장 버튼을 눌러야만 선생님 화면에 나타납니다.</li>
+  <li><b>과목명을 띄어 쓰거나 다르게 쓴다.</b> 로드맵은 직접 쓴 이름 그대로 저장돼요. 시간표에 적힌 과목명 그대로 쓰면 나중에 헷갈리지 않습니다.</li>
+  <li><b>3학년 2학기 칸을 찾는다.</b> 로드맵은 수시에 반영되는 3-1학기까지만 있어요.</li>
+  <li><b>배지를 합격 보장으로 믿는다.</b> 안정·적정은 지난 합격자 평균과 비교한 것일 뿐이에요. 면접, 수능최저, 학생부 내용이 결과를 바꿉니다.</li>
+ </ul></div>
+</section>
+
+<!-- ========== 담임 ========== -->
+<section class="view" id="v-teacher">
+ <div class="intro">
+  <div>
+   <h2>담임선생님: 우리 반 진로 현황을 한 화면에서</h2>
+   <p>담임선생님이 쓰는 기능은 <b>🏫 학급현황</b>과 <b>📋 상담 도우미</b> 두 가지입니다. 둘 다 담임 비밀번호가 필요하고, 학급현황에서 한 번 로그인하면 상담 도우미도 열립니다. 비밀번호는 웹마스터에게 받으세요.</p>
+  </div>
+  <div class="can"><b>담임선생님이 할 수 있는 일</b><ul><li>반별 상담 기록 학생 수, 평균 내신</li><li>내신 분포, 희망학과 분포 보기</li><li>학생별 등급·희망학과·희망대학·지원 가능 대학 보기</li><li>CSV로 내려받아 엑셀에서 정리</li><li>상담 자료집 검색과 학생 유형별 시나리오</li></ul></div>
+ </div>
+
+ <h3>먼저 학생들에게 시킬 일 (조회 전에 꼭)</h3>
+ <ol class="steps">
+  <li>학생 각자 <span class="path">🔐 내 프로필</span>에 <b>학번 5자리</b>로 가입 (예: 1학년 5반 12번 = <code>10512</code>).</li>
+  <li><span class="path">✏️ 수정</span>에서 이름, 현재 평균등급, 희망학과, 목표대학 입력 후 저장.</li>
+  <li><span class="path">📋 상담 기록 저장</span> 클릭. 이 버튼을 눌러야 선생님 화면에 나타납니다.</li>
+ </ol>
+ <div class="tips"><b class="t">수업 시간에 한 번에 하는 팁</b>칠판에 "학번 5자리 · 등급 · 희망학과 · 목표대학 → 상담 기록 저장"을 적어 두고 10분만 주면 반 전체 자료가 모입니다. 휴대폰으로 해도 됩니다.</div>
+
+ <h3>학급현황 보기</h3>
+ <ol class="steps">
+  <li><span class="path">🏫 학급현황</span> 탭 → <b>조회할 반</b>(1~13반)을 고르고 <b>교사 비밀번호</b> 입력 → <span class="path">🔓 학급 현황 보기</span>.</li>
+  <li>위쪽 카드에서 상담 기록 학생 수, 평균 내신등급, 최다 희망학과를 봅니다. 아래에 내신 분포(1~1.5 … 4.0+)와 희망학과 분포 막대가 있어요.</li>
+  <li><b>👩‍🎓 학생별 상세</b> 표에서 번호, 이름, 내신, 희망학과, 희망대학, 지원가능수, 저장일과 지원 가능 대학 5곳을 봅니다.</li>
+  <li><span class="path">📥 CSV 다운로드</span>를 누르면 <code>학급현황_3반_날짜.csv</code> 파일이 받아집니다. 엑셀에서 바로 열려요.</li>
+  <li>다 보면 <span class="path">← 로그아웃</span>. 새로고침해도 로그아웃됩니다.</li>
+ </ol>
+
+ <h3>상담 도우미 쓰기</h3>
+ <p>서울특별시교육청교육연구정보원(2026) 자료집 「진로·진학·학업 설계의 이론과 실제」(고1·2 교사용)와 2027 지역의사선발전형 안내를 174개 조각으로 나눠 넣은 검색 도구입니다.</p>
+ <ol class="steps">
+  <li>학급현황에서 로그인한 뒤 <span class="path">📋 상담 도우미</span> 탭으로 이동합니다.</li>
+  <li><b>🎯 상담 시나리오</b> 9개 중 학생 유형을 고릅니다: 진로가 정해지지 않은 학생, 인문·자연·예체능 계열 희망, 과목 선택, 내신/수능 성적 관리, 학교 활동 설계, 대입 전형 정보, 의대(지역의사선발전형).</li>
+  <li>추천 섹션을 누르면 자료집 원문 일부와 쪽수(p.)가 펼쳐집니다.</li>
+  <li>검색창에 "최소 성취수준", "세특", "커리어넷" 같은 낱말을 넣으면 관련도 순으로 원문을 찾아 줍니다. 아래 <b>📑 전체 목차</b>에서 하위 섹션을 눌러도 바로 검색돼요.</li>
+ </ol>
+ <div class="case"><b class="t">사례: 과목 선택 상담 주간</b>
+  1학년 담임 박 선생님은 상담 전날 학급현황에서 CSV를 내려받아 희망학과가 "미입력"인 학생 5명을 먼저 표시했습니다. 상담 도우미에서 <b>진로가 정해지지 않은 학생</b> 시나리오를 열어 커리어넷 검사 활용 쪽(p.14)을 확인하고, 그 학생들에게는 직업 나침반 대시보드부터 둘러보고 오도록 안내했어요.</div>
+
+ <div class="warn"><b class="t">담임선생님이 알아두실 점</b><ul>
+  <li><b>반만 고르고 학년은 고르지 않습니다.</b> "3반"을 조회하면 1학년 3반과 2학년 3반 학생이 함께 나올 수 있어요. 학번 첫 자리(학년)를 CSV에서 확인하세요.</li>
+  <li><b>저장 시점의 사진입니다.</b> 학생이 등급을 고쳐도 상담 기록 저장을 다시 누르기 전까지는 예전 값이 보입니다. 저장일 칸을 확인하세요.</li>
+  <li><b>지원가능수·지원 가능 대학은 참고만.</b> 학생이 저장 버튼을 누를 때 보고 있던 화면 기준으로 계산돼서, 학과를 고르지 않은 상태면 거의 전체 대학 수가 나옵니다.</li>
+  <li><b>학생이 안 보이면</b> 대부분 학번을 4자리로 썼거나 저장 버튼을 안 누른 경우입니다.</li>
+  <li>비밀번호를 학생에게 알려 주지 마세요. 한 비밀번호로 모든 반을 볼 수 있습니다.</li>
+ </ul></div>
+</section>
+
+</div></main>
+<footer class="band"><div class="wrap">입시 나침반 v6.3 · 직업 나침반 기준. 실제로 있는 기능만 적었습니다. 정보 오류나 기능 문의는 웹마스터에게 보내 주세요.</div></footer>
+
+<script>
+{
+const tabs=[
+ ['🔐 내 프로필','학번+비밀번호로 내 정보, 성적 추이, 상담일지 관리. 상담 기록 저장 버튼','학생',[2,2,0,0]],
+ ['📈 내신 로드맵','학기별 과목 등급 입력, 평균·그래프 자동 계산, JSON 백업','없음',[2,2,0,0]],
+ ['📚 과목 → 학과','과목을 고르면 관련 학과(매칭률)와 지원 가능 대학, 등급 필터','없음',[1,2,1,0]],
+ ['🎯 학과 → 과목·전략','학과를 고르면 권장과목, 전략, 학년별 로드맵, 지원 대학','없음',[2,2,1,0]],
+ ['🧭 직업나침반','학과 65개의 직업군, 취업·초봉·전망, 대표 직업','없음',[2,1,1,0]],
+ ['🔬 과목 시뮬레이터','2학년 선택과목 조합을 미리 넣어 공식 권장과목·이수율 확인','없음',[2,1,1,0]],
+ ['❓ 도움말','자주 묻는 질문, 개인정보 안내, 문의처','없음',[1,1,1,1]],
+ ['🏫 학급현황','반별 학생 상담 기록 통계와 CSV','담임 비밀번호',[0,0,3,1]],
+ ['💬 챗봇','내신·학과·지역으로 대학과 전형을 묻는 검색 도우미','없음',[1,2,1,0]],
+ ['📋 상담 도우미','상담 자료집 검색, 학생 유형별 시나리오','담임 비밀번호',[0,0,3,0]],
+ ['💼 직업 나침반 (/career/)','직업 20개 상세, 과목 연결, 전공 탐색, 경로 탐색','없음',[2,1,1,0]]
+];
+const dot=v=>v===2?'<i class="d" title="주로 사용"></i>':v===1?'<i class="d o" title="가끔 참고"></i>':v===3?'<i class="d l" title="담임 비밀번호"></i>':'';
+document.getElementById('mapBody').innerHTML=tabs.map(t=>`<tr><td>${t[0]}</td>${t[3].slice(0,3).map(v=>`<td>${dot(v)}</td>`).join('')}</tr>`).join('');
+document.getElementById('tabBody').innerHTML=tabs.map(t=>`<tr><td data-l="탭"><b>${t[0]}</b></td><td data-l="무엇을 하나요">${t[1]}</td><td data-l="로그인">${t[2]}</td></tr>`).join('');
+const ids=['common','grade1','grade23','teacher'];
+const show=()=>{
+ const h=location.hash.slice(1);const id=ids.includes(h)?h:'common';
+ for(const k of ids){document.getElementById('v-'+k).classList.toggle('on',k===id)}
+ for(const a of document.querySelectorAll('#rolebar a')){if(a.getAttribute('href')==='#'+id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}
+ if(ids.includes(h))document.querySelector('nav.roles').scrollIntoView({block:'start'});
+};
+for(const th of document.querySelectorAll('.map th[data-go]')){th.addEventListener('click',()=>{location.hash=th.dataset.go})}
+window.addEventListener('hashchange',show);
+show();
+}
+</script>
+</body>
+</html>
+{% endverbatim %}

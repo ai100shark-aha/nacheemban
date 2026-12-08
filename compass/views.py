@@ -193,6 +193,9 @@ def index(request):
 def career(request):
     return render(request, 'career.html')
 
+def guide(request):
+    return render(request, 'guide.html')
+
 def get_db(request):
     db = _load_db()
     return JsonResponse(db, safe=False, json_dumps_params={'ensure_ascii': False})
