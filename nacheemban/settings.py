@@ -44,3 +44,5 @@ STATIC_URL = '/static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
 STATIC_ROOT = BASE_DIR / 'staticfiles'
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedStaticFilesStorage'
+# 로컬 runserver(DEBUG=False)에서도 collectstatic 없이 static/ 의 새 파일(예: jobs_db.json)을 바로 제공
+WHITENOISE_USE_FINDERS = True

@@ -439,6 +439,25 @@ details.db-en li{color:#94a3b8;font-size:12px;line-height:1.6;margin:0 0 4px 16p
 .super-nav-link,.super-nav-logo span,.nav-logo-text{white-space:nowrap}
 @media (max-width:768px){.super-nav-links{overflow-x:auto}.nav-logo-text{display:none}.entry{padding:12px 8px}.entry small{display:none}}
 
+/* ── 경로 탐색 ── */
+.path-grps{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
+.path-grp{padding:6px 11px;border-radius:999px;font-size:12px;font-weight:600;border:1px solid rgba(255,255,255,.1);background:transparent;color:#94a3b8}
+.path-grp:hover{border-color:var(--gc,#60a5fa);color:#e2e8f0}
+.path-grp.on{background:var(--gc,#475569);border-color:var(--gc,#475569);color:#fff}
+.path-pick{display:flex;gap:6px;flex-wrap:wrap}
+.sim-chip.on{background:#6366f1;border-color:#6366f1;color:#fff}
+.path-head{display:flex;align-items:center;gap:14px;padding:18px 20px;margin-bottom:18px;border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--gc) 18%,transparent),transparent);border:1px solid color-mix(in srgb,var(--gc) 35%,transparent);--gc:#60a5fa}
+.path-head h3{font-size:22px;font-weight:800;margin:2px 0 4px}
+.pstep{display:flex;gap:14px}
+.pstep-rail{display:flex;flex-direction:column;align-items:center;flex-shrink:0}
+.pstep-dot{width:32px;height:32px;border-radius:50%;background:var(--gc);color:#0f172a;font-weight:800;display:flex;align-items:center;justify-content:center}
+.pstep-line{flex:1;width:2px;background:color-mix(in srgb,var(--gc) 40%,transparent);margin:4px 0}
+.pstep-card{flex:1;min-width:0;background:#1e293b;border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:16px 18px;margin-bottom:14px}
+.pstep-h{font-size:15px;font-weight:800;color:#f1f5f9;margin-bottom:10px}
+.pstep-t{font-size:13px;color:#cbd5e1;line-height:1.7}.pstep-t b{color:#fff}
+.pstep-l{font-size:11px;color:#94a3b8;font-weight:700;margin:10px 0 6px}
+@media (max-width:768px){.path-head{flex-wrap:wrap}.pstep{gap:10px}}
+
 /* 페이드 인 애니메이션 */
 @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 .fade-in { animation: fadeIn 0.3s ease; }
@@ -737,7 +756,7 @@ function navigate(type, data) {
   else if (type === "detail") { currentPage = { type: "detail", job: data }; detailTab = "info"; }
   else if (type === "subject") currentPage = subjInit(data);
   else if (type === "major") currentPage = majorInit(data);
-  else if (type === "path") currentPage = { type: "path", selected: data || null };
+  else if (type === "path") currentPage = pathInit(data);
   else if (type === "db") {
     if (data && typeof data === "object") dbQ = { q: "", g: "", ed: "", ri: "", ol: "", sort: dbQ.sort, limit: 60, ...data };
     currentPage = { type: "db" };
@@ -897,14 +916,9 @@ function renderDetail() {
 
 
 // ── 경로 탐색 ──
-function renderPathPage() {
-  const selected = currentPage.selected;
-  const job = JOBS.find(j => j.name === selected);
-
-  let pathContent = '';
-  if (job) {
+function legacyPathHtml(job) {
     const cat = CATEGORIES[job.category];
-    pathContent = `
+    return `
       <div class="panel" style="border-radius:20px;padding:32px;margin-bottom:20px">
         <div style="display:flex;flex-direction:column;align-items:center;gap:0">
           ${job.path.map((step,i) => {
@@ -939,20 +953,123 @@ function renderPathPage() {
             </div>`).join("")}
         </div>
       </div>`;
-  } else {
-    pathContent = `<div class="empty-state"><span style="font-size:48px;display:block;margin-bottom:12px">👆</span>위에서 직업을 선택하면 진로 경로를 볼 수 있어요</div>`;
-  }
+}
+// ═══════ 경로 탐색 (직업DB 923개) ═══════
+function pathInit(data) {
+  const p = { type: "path", code: null, legacy: null, q: "", g: "", limit: 40 };
+  if (!data) return p;
+  if (CURATED_ONET[data]) p.code = CURATED_ONET[data];
+  else if (JOBS.find(j => j.name === data)) p.legacy = data;   // 직업DB에 없는 심층 가이드 직업(공무원·유튜버)
+  else p.code = data;
+  return p;
+}
+function pathPick(code) { currentPage.code = code; currentPage.legacy = null; rerender(); document.getElementById("pathResult")?.scrollIntoView({ behavior: "smooth", block: "start" }); }
+function pathPickLegacy(name) { currentPage.legacy = name; currentPage.code = null; rerender(); document.getElementById("pathResult")?.scrollIntoView({ behavior: "smooth", block: "start" }); }
+function pathSet(k, v) { currentPage[k] = v; currentPage.limit = 40; renderPathList(); if (k === "g") document.querySelectorAll(".path-grp").forEach(b => b.classList.toggle("on", b.dataset.g === v)); }
 
+function pathRows(p) {
+  const ts = p.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const rank = j => { const n = j.n.toLowerCase(); return !ts.length ? 0 : n.startsWith(ts[0]) ? 0 : n.includes(ts[0]) ? 1 : 2; };
+  return DB.jobs.filter(j => {
+    if (p.g && j.g !== p.g) return false;
+    if (ts.length) { const hay = [j.n, j.e, j.d].join(" ").toLowerCase(); if (!ts.every(t => hay.includes(t))) return false; }
+    return true;
+  }).sort((a, b) => rank(a) - rank(b) || (DB.curatedByCode[b.c] ? 1 : 0) - (DB.curatedByCode[a.c] ? 1 : 0) || a.n.localeCompare(b.n, "ko"));
+}
+function renderPathList() {
+  const el = document.getElementById("pathList"); if (!el || !DB) return;
+  const p = currentPage;
+  if (!p.q.trim() && !p.g) {
+    el.innerHTML = `<div class="dash-sub" style="margin-top:4px">⭐ 많이 찾는 직업 — 또는 위에서 직군을 고르거나 검색해 보세요</div>
+      <div class="path-pick">${JOBS.map(j => { const c = CURATED_ONET[j.name];
+        return c ? `<button class="sim-chip ${p.code === c ? "on" : ""}" onclick="pathPick('${c}')">${j.emoji} ${j.name}</button>`
+                 : `<button class="sim-chip ${p.legacy === j.name ? "on" : ""}" onclick="pathPickLegacy('${j.name}')">${j.emoji} ${j.name}</button>`; }).join("")}</div>`;
+    return;
+  }
+  const rows = pathRows(p);
+  el.innerHTML = `<div class="dash-sub" style="margin-top:4px"><b style="color:#f1f5f9">${rows.length}</b>개 직업 — 하나를 고르면 아래에 경로가 나와요</div>
+    <div class="path-pick">${rows.slice(0, p.limit).map(j => `<button class="sim-chip ${p.code === j.c ? "on" : ""}" onclick="pathPick('${j.c}')">${groupIcon(j.g)} ${esc(j.n)}</button>`).join("")}</div>
+    ${rows.length > p.limit ? `<button class="db-more" onclick="currentPage.limit+=60;renderPathList()">더 보기 (${rows.length - p.limit}개 남음)</button>` : ""}
+    ${!rows.length ? `<div class="empty-state" style="padding:28px">찾는 직업이 없어요. 더 짧은 낱말로 찾아보세요.</div>` : ""}`;
+}
+function bindPathEvents() {
+  const box = document.getElementById("pathSearch"); if (!box) return;
+  let composing = false;
+  box.addEventListener("compositionstart", () => { composing = true; });
+  box.addEventListener("compositionend", e => { composing = false; pathSet("q", e.target.value); });
+  box.addEventListener("input", e => { if (!composing) pathSet("q", e.target.value); });
+  renderPathList();
+}
+
+// 직업DB 자료만으로 만드는 경로: 고교 → 진학 → 역량 → 첫 일자리 → 성장
+function dbPathHtml(j) {
+  const gc = groupColor(j.g), kr = krOf(j), subs = subjectsOfJob(j);
+  let majors = DB.majorsOfCode[j.c] || [], majorGuess = false;
+  if (!majors.length) {   // 직접 연결이 없으면 비슷한 직업의 전공을 참고로
+    const cnt = {}; similarJobs(j, 12).forEach(x => (DB.majorsOfCode[x.c] || []).forEach(m => { cnt[m] = (cnt[m] || 0) + 1; }));
+    majors = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 3).map(x => x[0]); majorGuess = majors.length > 0;
+  }
+  const lowEd = ["학력 무관", "고졸", "직업훈련 과정", "대학 일부 수료"].includes(j.ed);
+  const car = (kr && kr.career) || [], first = car[0], last = car[car.length - 1];
+  const step = (n, icon, title, body, isLast) => `
+    <div class="pstep" style="--gc:${gc}">
+      <div class="pstep-rail"><div class="pstep-dot">${n}</div>${isLast ? "" : '<div class="pstep-line"></div>'}</div>
+      <div class="pstep-card"><div class="pstep-h">${icon} ${title}</div>${body}</div>
+    </div>`;
+  return `
+    <div class="path-head" style="--gc:${gc}">
+      <div class="jcard-ico" style="width:52px;height:52px;font-size:26px">${groupIcon(j.g)}</div>
+      <div style="flex:1;min-width:0"><div class="major-field" style="color:${gc}">${esc(j.g)}</div><h3>${esc(j.n)}</h3><div class="mini-sub" style="-webkit-line-clamp:2">${esc(j.d)}</div></div>
+      <button class="db-more" style="margin:0;white-space:nowrap" onclick="navigate('dbdetail','${j.c}')">자세히 →</button>
+    </div>
+    ${step(1, "🏫", "고등학교 · 지금 할 수 있는 것",
+      subs.length ? subs.slice(0, 4).map(x => `<div class="rec-subj" style="--sc:${x.s.color}" onclick="navigate('subject','${x.s.id}')">
+          <div class="rec-subj-h"><span>${x.s.icon} <b>${x.s.id}</b></span><span class="rec-subj-n">'${esc(x.kn)}' 중요도 ${x.v.toFixed(1)}/5</span></div>
+          <div class="rec-subj-c">들어 두면 좋은 과목: ${x.s.courses.slice(0, 4).join(" · ")}</div></div>`).join("")
+        : `<div class="pstep-t">특정 교과 지식보다 <b>현장 경험과 태도</b>가 더 중요한 직업이에요. 동아리·봉사·아르바이트처럼 직접 해 보는 경험이 가장 좋은 준비예요.</div>`)}
+    ${step(2, "🎓", "진학 · 교육",
+      `<div class="pstep-t">이 일을 시작할 때 보통 필요한 학력: <b>${esc(j.ed || "자료 없음")}</b>
+        ${lowEd ? "<br>대학이 꼭 필요하지는 않아요. 특성화고·직업훈련·자격증으로 바로 시작하는 길도 있어요." : ""}</div>
+       ${majors.length ? `<div class="pstep-l">${majorGuess ? "참고할 만한 전공 (비슷한 직업 기준)" : "관련 대학 전공"}</div>
+         <div style="display:flex;gap:8px;flex-wrap:wrap">${majors.map(m => `<button class="major-chip on" style="--fc:#a78bfa" onclick="navigate('major','${m}')">${m}</button>`).join("")}</div>` : ""}`)}
+    ${step(3, "🛠️", "갖춰야 할 역량",
+      `${j.sk.length ? `<div class="pstep-l">핵심 스킬</div><div class="db-tags" style="margin:0 0 10px">${j.sk.slice(0, 4).map(s => `<span class="db-tag">${esc(s[0])}</span>`).join("")}</div>` : ""}
+       ${j.ws.length ? `<div class="pstep-l">잘 맞는 성격·태도</div><div class="db-tags" style="margin:0 0 10px">${j.ws.slice(0, 4).map(s => `<span class="db-tag" style="background:rgba(244,114,182,.12);color:#fbcfe8">${esc(s)}</span>`).join("")}</div>` : ""}
+       ${j.tc.length ? `<div class="pstep-l">현장에서 쓰는 도구</div><div class="db-tags" style="margin:0">${j.tc.slice(0, 5).map(s => `<span class="db-tag" style="background:rgba(16,185,129,.12);color:#a7f3d0">${esc(s)}</span>`).join("")}</div>` : ""}`)}
+    ${step(4, "💼", "첫 일자리",
+      `<div class="pstep-t"><b>${esc(j.n)}</b>(으)로 일을 시작해요.
+       ${first ? `<br>한국에서 이 분류 경력 <b>${esc(first[0])}</b>의 중위 연봉은 <b>${fmtMan(first[1])}</b>이에요.` : kr ? `<br>한국 이 분류 전체 중위 연봉은 <b>${fmtMan(kr.p50)}</b>이에요.` : ""}</div>`)}
+    ${step(5, "📈", "성장 · 미래",
+      `<div class="pstep-t">
+       ${last && first && last !== first ? `경력 <b>${esc(last[0])}</b>이 되면 중위 연봉이 <b>${fmtMan(last[1])}</b> 정도예요.<br>` : ""}
+       ${j.gr != null ? `미국에서는 앞으로 10년 동안 일자리가 <b>${j.gr > 0 ? "+" : ""}${j.gr}%</b> (${esc(j.ol || "")}) 변할 것으로 봐요.` : ""}</div>
+       <div class="pstep-l" style="margin-top:10px">함께 살펴볼 만한 비슷한 직업</div>
+       <div style="display:flex;gap:6px;flex-wrap:wrap">${similarJobs(j, 5).map(x => `<button class="sim-chip" onclick="pathPick('${x.c}')">${groupIcon(x.g)} ${esc(x.n)}</button>`).join("")}</div>`, true)}
+    <p class="db-note" style="text-align:center">※ 연봉은 워크피디아 한국 직업분류 기준(같은 분류 직업은 같은 값), 학력·스킬·전망은 미국 O*NET·BLS 자료예요. 실제 경로는 사람마다 다양해요.</p>`;
+}
+
+function renderPathPage() {
+  const wait = needDb(); if (wait) return wait;
+  const p = currentPage;
+  const j = p.code ? DB.byCode[p.code] : null, legacy = p.legacy ? JOBS.find(x => x.name === p.legacy) : null;
+  let result = `<div class="empty-state"><span style="font-size:48px;display:block;margin-bottom:12px">👆</span>위에서 직업을 고르면 고등학교부터 이어지는 경로를 보여 드려요</div>`;
+  if (j) result = dbPathHtml(j);
+  else if (legacy) result = legacyPathHtml(legacy);
   return `
     <div class="container-md">
-      <div style="text-align:center;margin-bottom:28px">
-        <h2 class="page-title" style="font-size:24px">🗺️ 진로 경로 탐색기</h2>
-        <p class="page-subtitle">고등학교 공부 → 대학 전공 → 직업까지의 경로를 확인하세요</p>
+      <div class="hero" style="padding-bottom:8px">
+        <h2 class="page-title" style="font-size:26px">🗺️ 진로 경로 탐색기</h2>
+        <p class="page-subtitle">${DB.jobs.length}개 직업 중 하나를 고르면 <b>고등학교 과목 → 진학 → 역량 → 첫 일자리 → 성장</b>까지 이어서 보여 드려요</p>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:32px">
-        ${JOBS.map(j => `<button class="path-job-btn ${selected===j.name?'active':''}" style="${selected===j.name?'background:'+CATEGORIES[j.category].color+';border:none;color:#fff':''}" onclick="navigate('path','${j.name}')">${j.emoji} ${j.name}</button>`).join("")}
+      <div class="hero-search" style="margin:0 auto 14px">
+        <span>🔍</span><input id="pathSearch" value="${esc(p.q)}" placeholder="직업 이름으로 찾기 (예: 간호, 정비, 디자이너)" autocomplete="off" />
       </div>
-      ${pathContent}
+      <div class="path-grps">
+        <button class="path-grp ${!p.g ? "on" : ""}" data-g="" onclick="pathSet('g','')">전체</button>
+        ${DB.meta.groups.map(g => `<button class="path-grp ${p.g === g ? "on" : ""}" data-g="${g}" style="--gc:${groupColor(g)}" onclick="pathSet('g','${g}')">${groupIcon(g)} ${g}</button>`).join("")}
+      </div>
+      <div id="pathList"></div>
+      <div id="pathResult" style="margin-top:28px;scroll-margin-top:120px">${result}</div>
     </div>`;
 }
 
@@ -971,6 +1088,7 @@ function bindEvents() {
     renderDashSearch();
   }
   renderRiList();
+  bindPathEvents();
 }
 
 
@@ -1015,7 +1133,7 @@ function loadDb() {
       d.jobs.forEach(j => { DB.byCode[j.c] = j; });
       buildLinks();
       dbLoading = false;
-      if (["dashboard", "subject", "major", "db", "dbdetail"].includes(currentPage.type)) render();
+      if (["dashboard", "subject", "major", "path", "db", "dbdetail"].includes(currentPage.type)) render();
     })
     .catch(e => { dbError = String(e); dbLoading = false; render(); });
 }
