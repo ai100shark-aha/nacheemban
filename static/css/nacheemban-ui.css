@@ -1,0 +1,81 @@
+/* 나침반 공통 UI 규칙 (입시·직업·사용설명서)
+   생각: 진로 지도. 학생이 "지금 어디에 있고 다음에 어디로 가는지"를 읽는 지도처럼.
+   색: 지도 종이(차가운 흰빛) + 잉크 남색 + 바다색(누를 수 있는 것) + 나침반 바늘 빨강(지금 위치에만).
+   글꼴: Pretendard 한 가지. 크기 13 / 15·16 / 18 / 24 / 32.
+   다크 모드: 기기 설정을 따라가는 같은 지도의 밤 버전. */
+:root{
+  color-scheme:light dark;
+  /* 밝은 화면(기본). light-dark()는 오래된 폰에서 안 되어 미디어쿼리로 나눔 */
+  --n-bg:#f3f6f5;
+  --n-surface:#ffffff;
+  --n-surface2:#e9efee;
+  --n-line:#d3dde0;
+  --n-ink:#15263a;
+  --n-ink2:#46586a;
+  --n-ink3:#536577;
+  --n-sea:#0b6e79;
+  --n-sea-ink:#ffffff;
+  --n-sea-soft:#dff1f2;
+  --n-needle:#d23f31;
+  --n-ok:#11795a;
+  --n-warn:#9a5b00;
+  --n-bad:#b3261e;
+  --n-bad-soft:#fde7e4;
+  --n-plum:#a3367a;
+  --f-med:#b3261e;
+  --f-eng:#0a5c99;
+  --f-nat:#0b6b45;
+  --f-hum:#7a4f00;
+  --f-edu:#a32466;
+  --f-art:#5b3fb0;
+  --n-r-s:8px;--n-r-m:12px;--n-r-l:16px;
+  --n-font:'Pretendard Variable',Pretendard,'Noto Sans KR',-apple-system,'Malgun Gothic',sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --n-bg:#0e1922;
+  --n-surface:#142330;
+  --n-surface2:#1a2c3a;
+  --n-line:#2a3f50;
+  --n-ink:#e6eef2;
+  --n-ink2:#a9bccb;
+  --n-ink3:#8ea3b4;
+  --n-sea:#5cc8d3;
+  --n-sea-ink:#0e1922;
+  --n-sea-soft:#123943;
+  --n-needle:#ff7a6b;
+  --n-ok:#5ee0b0;
+  --n-warn:#ffc35c;
+  --n-bad:#ff8b80;
+  --n-bad-soft:#3a1916;
+  --n-plum:#f08cc8;
+  --f-med:#ff8a80;
+  --f-eng:#6cc4f5;
+  --f-nat:#5ee0b0;
+  --f-hum:#ffc35c;
+  --f-edu:#f59ac6;
+  --f-art:#b9a3ff}
+}
+html{background:var(--n-bg)}
+:focus-visible{outline:3px solid var(--n-sea);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* ---- 최상단 공통 내비게이션 (세 페이지 같은 모양) ---- */
+.super-nav{position:sticky;top:0;z-index:9999;padding:0 16px;background:var(--n-surface);border-bottom:1px solid var(--n-line);font-family:var(--n-font)}
+.super-nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:stretch;height:52px}
+.super-nav-logo{display:flex;align-items:center;gap:8px;margin-right:24px;text-decoration:none;color:var(--n-ink);flex:none}
+.super-nav-logo span:first-child{font-size:22px}
+.super-nav-logo span:last-child{font-weight:800;font-size:17px;letter-spacing:-.01em}
+.super-nav-links{display:flex;gap:4px}
+.super-nav-link{display:flex;align-items:center;gap:6px;padding:0 14px;color:var(--n-ink2);font-size:15px;font-weight:700;text-decoration:none;border-bottom:3px solid transparent;border-top:3px solid transparent;white-space:nowrap}
+.super-nav-link:hover{color:var(--n-ink)}
+.super-nav-link.active{color:var(--n-ink);border-bottom-color:var(--n-needle)}
+.super-nav-link:focus-visible{outline:3px solid var(--n-sea);outline-offset:-3px}
+.super-nav-link .nav-emoji{font-size:16px}
+@media(max-width:640px){
+  .super-nav{padding:0 6px}
+  .super-nav-logo{margin-right:4px;padding:0 6px}
+  .super-nav-logo span:last-child{display:none}
+  .super-nav-links{flex:1;justify-content:space-around;gap:0}
+  .super-nav-link{padding:0 6px;font-size:15px}
+  .super-nav-link .nav-emoji{display:none}
+}
+@media print{.super-nav{display:none}}
