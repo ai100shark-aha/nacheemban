@@ -41,23 +41,23 @@ button { font-family: inherit; cursor: pointer; }
 }
 .nav-inner {
   max-width: 1200px; margin: 0 auto;
-  display: flex; align-items: center; gap: 8;
+  display: flex; align-items: center; gap: 8px;
 }
 .nav-logo {
-  padding: 12px 0; display: flex; align-items: center; gap: 8;
-  margin-right: 24; cursor: pointer;
+  padding: 12px 0; display: flex; align-items: center; gap: 8px;
+  margin-right: 24px; cursor: pointer;
 }
 .nav-logo-text {
-  font-weight: 800; font-size: 18;
+  font-weight: 800; font-size: 18px;
   background: linear-gradient(90deg, #60a5fa, #a78bfa);
   -webkit-background-clip: text; -webkit-text-fill-color: transparent;
 }
-.nav-tabs { display: flex; gap: 2; }
+.nav-tabs { display: flex; gap: 2px; }
 .nav-tab {
   background: transparent; border: none;
-  color: #94a3b8; padding: 14px 14px; font-size: 13; font-weight: 600;
+  color: #94a3b8; padding: 14px 14px; font-size: 13px; font-weight: 600;
   border-bottom: 2px solid transparent;
-  display: flex; align-items: center; gap: 6; transition: all 0.2s;
+  display: flex; align-items: center; gap: 6px; transition: all 0.2s;
 }
 .nav-tab.active {
   background: rgba(96,165,250,0.15); color: #60a5fa;
@@ -72,7 +72,7 @@ button { font-family: inherit; cursor: pointer; }
 
 /* 카드 그리드 */
 .card-grid {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px;
 }
 
 /* 직업 카드 */
@@ -82,15 +82,15 @@ button { font-family: inherit; cursor: pointer; }
   transition: all 0.25s ease; position: relative; overflow: hidden; cursor: pointer;
 }
 .job-card:hover { transform: translateY(-4px); }
-.job-card-header { display: flex; align-items: center; gap: 12; margin-bottom: 12; }
+.job-card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
 .job-card-icon {
   width: 48px; height: 48px; border-radius: 12px;
   display: flex; align-items: center; justify-content: center; font-size: 24px;
 }
 .job-card-name { font-size: 15px; font-weight: 700; color: #f1f5f9; }
-.job-card-cat { font-size: 11px; font-weight: 600; display: flex; align-items: center; gap: 4; }
-.job-card-desc { font-size: 13px; color: #94a3b8; line-height: 1.5; margin-bottom: 12; }
-.job-card-tags { display: flex; gap: 6; flex-wrap: wrap; }
+.job-card-cat { font-size: 11px; font-weight: 600; display: flex; align-items: center; gap: 4px; }
+.job-card-desc { font-size: 13px; color: #94a3b8; line-height: 1.5; margin-bottom: 12px; }
+.job-card-tags { display: flex; gap: 6px; flex-wrap: wrap; }
 .job-card-tag {
   font-size: 11px; padding: 3px 8px; border-radius: 6px;
   background: rgba(255,255,255,0.06); color: #cbd5e1;
@@ -100,7 +100,7 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 /* 필터 버튼 */
-.filter-group { display: flex; gap: 8; flex-wrap: wrap; justify-content: center; margin-bottom: 24; }
+.filter-group { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; margin-bottom: 24px; }
 .filter-btn {
   padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 600;
   border: 1px solid rgba(255,255,255,0.1); background: transparent; color: #94a3b8;
@@ -124,7 +124,7 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 /* 탭 버튼 */
-.tab-group { display: flex; gap: 4; margin-bottom: 24; overflow-x: auto; }
+.tab-group { display: flex; gap: 4px; margin-bottom: 24px; overflow-x: auto; }
 .tab-btn {
   padding: 10px 16px; border-radius: 10px; font-size: 13px; font-weight: 600;
   border: none; white-space: nowrap; transition: all 0.2s;
@@ -134,30 +134,30 @@ button { font-family: inherit; cursor: pointer; }
 
 /* 상세 헤더 */
 .detail-header {
-  border-radius: 20px; padding: 28px; margin-bottom: 24;
+  border-radius: 20px; padding: 28px; margin-bottom: 24px;
 }
-.detail-header-row { display: flex; align-items: center; gap: 16; margin-bottom: 12; }
+.detail-header-row { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; }
 .detail-icon {
   width: 64px; height: 64px; border-radius: 16px;
   display: flex; align-items: center; justify-content: center; font-size: 36px;
 }
 .detail-title { font-size: 24px; font-weight: 800; }
-.detail-cat { font-size: 13px; font-weight: 600; margin-top: 4; }
+.detail-cat { font-size: 13px; font-weight: 600; margin-top: 4px; }
 .detail-oneliner { color: #cbd5e1; font-size: 15px; line-height: 1.6; }
 
 /* 연봉 박스 */
-.salary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12; margin-bottom: 16; }
+.salary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
 .salary-box {
   border-radius: 12px; padding: 16px; text-align: center;
 }
-.salary-label { color: #94a3b8; font-size: 12px; margin-bottom: 6; }
+.salary-label { color: #94a3b8; font-size: 12px; margin-bottom: 6px; }
 .salary-value { font-size: 18px; font-weight: 800; }
 
 /* 트렌드 아이템 */
 .trend-item {
   display: flex; align-items: center; justify-content: space-between;
   padding: 10px 14px; background: rgba(255,255,255,0.03); border-radius: 10px;
-  margin-bottom: 8;
+  margin-bottom: 8px;
 }
 .trend-label { color: #cbd5e1; font-size: 13px; }
 .trend-icon { font-size: 18px; }
@@ -165,7 +165,7 @@ button { font-family: inherit; cursor: pointer; }
 /* 적성 아이템 */
 .apt-item {
   padding: 14px 16px; background: rgba(255,255,255,0.03); border-radius: 12px;
-  display: flex; align-items: flex-start; gap: 12; margin-bottom: 10;
+  display: flex; align-items: flex-start; gap: 12px; margin-bottom: 10px;
 }
 .apt-weight {
   padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; white-space: nowrap;
@@ -177,17 +177,17 @@ button { font-family: inherit; cursor: pointer; }
 
 /* 전망 아이템 */
 .outlook-item {
-  padding: 16px; background: rgba(255,255,255,0.03); border-radius: 12px; margin-bottom: 12;
+  padding: 16px; background: rgba(255,255,255,0.03); border-radius: 12px; margin-bottom: 12px;
 }
-.outlook-head { display: flex; align-items: center; gap: 8; margin-bottom: 6; }
+.outlook-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
 .outlook-icon { font-size: 18px; }
 .outlook-label { color: #f1f5f9; font-size: 14px; font-weight: 700; }
 .outlook-value { color: #94a3b8; font-size: 13px; padding-left: 30px; }
 
 /* 과목 연결 */
 .subj-item {
-  display: flex; align-items: center; gap: 12; padding: 12px 16px;
-  border-radius: 12px; margin-bottom: 10; cursor: pointer; transition: all 0.2s;
+  display: flex; align-items: center; gap: 12px; padding: 12px 16px;
+  border-radius: 12px; margin-bottom: 10px; cursor: pointer; transition: all 0.2s;
 }
 .subj-item:hover { opacity: 0.85; }
 .subj-icon { font-size: 20px; }
@@ -213,11 +213,11 @@ button { font-family: inherit; cursor: pointer; }
 /* 과목 페이지 */
 .subj-page-btn {
   padding: 10px 18px; border-radius: 12px; font-size: 14px; font-weight: 700;
-  border: none; cursor: pointer; display: flex; align-items: center; gap: 6;
+  border: none; cursor: pointer; display: flex; align-items: center; gap: 6px;
   transition: all 0.2s; font-family: inherit;
 }
 .subj-page-info {
-  border-radius: 16px; padding: 24px; margin-bottom: 24; text-align: center;
+  border-radius: 16px; padding: 24px; margin-bottom: 24px; text-align: center;
 }
 .subj-job-item {
   background: #1e293b; border-radius: 14px; padding: 16px 20px;
@@ -232,9 +232,9 @@ button { font-family: inherit; cursor: pointer; }
   padding: 8px 14px; border-radius: 10px; font-size: 12px; font-weight: 600;
   cursor: pointer; font-family: inherit; transition: all 0.2s;
 }
-.major-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20; }
+.major-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .major-subj-item {
-  display: flex; align-items: center; gap: 10; padding: 10px 12px;
+  display: flex; align-items: center; gap: 10px; padding: 10px 12px;
   background: rgba(99,102,241,0.08); border-radius: 10px; margin-bottom: 8px;
 }
 .major-subj-num {
@@ -243,7 +243,7 @@ button { font-family: inherit; cursor: pointer; }
   color: #fff; font-size: 11px; font-weight: 800; flex-shrink: 0;
 }
 .major-job-item {
-  display: flex; align-items: center; gap: 12; padding: 12px 14px;
+  display: flex; align-items: center; gap: 12px; padding: 12px 14px;
   background: rgba(255,255,255,0.03); border-radius: 10px; cursor: pointer;
   transition: all 0.2s; margin-bottom: 8px;
 }
@@ -260,7 +260,7 @@ button { font-family: inherit; cursor: pointer; }
 /* 뒤로가기 */
 .back-btn {
   background: none; border: none; color: #60a5fa; cursor: pointer;
-  font-size: 13px; margin-bottom: 16; display: flex; align-items: center; gap: 4;
+  font-size: 13px; margin-bottom: 16px; display: flex; align-items: center; gap: 4px;
   font-family: inherit;
 }
 
@@ -270,14 +270,14 @@ button { font-family: inherit; cursor: pointer; }
 .section-title { color: #f1f5f9; font-size: 16px; font-weight: 700; margin-bottom: 16px; }
 
 /* 경로 페이지 하단 그리드 */
-.path-bottom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16; margin-top: 20; }
+.path-bottom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
 
 /* 빈 상태 */
 .empty-state { text-align: center; padding: 64px; color: #64748b; background: #1e293b; border-radius: 20px; }
 
 /* 일일업무 아이템 */
 .daily-item {
-  display: flex; align-items: center; gap: 12; padding: 8px 12px; border-radius: 8px;
+  display: flex; align-items: center; gap: 12px; padding: 8px 12px; border-radius: 8px;
 }
 .daily-item:nth-child(odd) { background: rgba(255,255,255,0.03); }
 .daily-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
@@ -349,6 +349,95 @@ button { font-family: inherit; cursor: pointer; }
 details.db-en summary{cursor:pointer;color:#60a5fa;font-size:12px;margin-bottom:8px}
 details.db-en li{color:#94a3b8;font-size:12px;line-height:1.6;margin:0 0 4px 16px}
 @media (max-width:768px){.db-filters{grid-template-columns:1fr 1fr}.db-filters input{grid-column:1/-1}.db-kpis{grid-template-columns:1fr 1fr}.db-two{grid-template-columns:1fr}.db-bar{grid-template-columns:76px 1fr 56px}}
+
+/* ── 직업DB 연결 화면 (대시보드·과목·전공) ── */
+.hero{text-align:center;padding:12px 0 28px}
+.hero-search{display:flex;align-items:center;gap:10px;max-width:620px;margin:22px auto 0;padding:4px 6px 4px 18px;border-radius:16px;background:#1e293b;border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.hero-search:focus-within{border-color:#60a5fa;box-shadow:0 0 0 4px rgba(96,165,250,.15)}
+.hero-search input{flex:1;background:transparent;border:none;outline:none;color:#f1f5f9;font-family:inherit;font-size:15px;padding:13px 0}
+.hero-search input::placeholder{color:#64748b}
+.entry-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:900px;margin:22px auto 0}
+.entry{display:flex;flex-direction:column;align-items:center;gap:4px;padding:16px 10px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:#e2e8f0;transition:all .2s}
+.entry:hover{background:rgba(96,165,250,.1);border-color:rgba(96,165,250,.4);transform:translateY(-2px)}
+.entry span{font-size:26px}.entry b{font-size:14px}.entry small{font-size:11px;color:#94a3b8}
+.dash-sec{margin-top:40px}
+.dash-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.dash-h h3{font-size:19px;font-weight:800;color:#f1f5f9}
+.dash-note{font-size:12px;color:#64748b}
+.dash-cnt{font-size:13px;color:#60a5fa;font-weight:700;margin-left:6px}
+.dash-sub{font-size:13px;color:#94a3b8;margin:16px 0 12px}
+.link-btn{background:none;border:none;color:#60a5fa;font-size:13px;font-weight:600}
+.jgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.jcard{position:relative;background:#1e293b;border:1px solid rgba(255,255,255,.06);border-radius:14px;padding:14px 16px;cursor:pointer;transition:all .2s;overflow:hidden}
+.jcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gc)}
+.jcard:hover{transform:translateY(-3px);border-color:color-mix(in srgb,var(--gc) 50%,transparent);box-shadow:0 10px 28px rgba(0,0,0,.3)}
+.jcard-top{display:flex;align-items:center;gap:10px}
+.jcard-ico{width:38px;height:38px;flex-shrink:0;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:19px;background:color-mix(in srgb,var(--gc) 18%,transparent)}
+.jcard-name{font-weight:700;font-size:15px;color:#f1f5f9;line-height:1.3}
+.jcard-star{font-size:12px}
+.jcard-grp{font-size:11px;color:#64748b;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.jcard-desc{font-size:12px;color:#94a3b8;line-height:1.55;margin:10px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.jcard-why{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.why{font-size:11px;padding:3px 8px;border-radius:6px;color:#e2e8f0;background:color-mix(in srgb,var(--sc) 22%,transparent)}
+.why b{color:#fff}
+.ri-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ri-tile{text-align:left;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);color:#e2e8f0;transition:all .2s}
+.ri-tile:hover{border-color:var(--rc)}
+.ri-tile.on{background:color-mix(in srgb,var(--rc) 18%,transparent);border-color:var(--rc);box-shadow:0 0 0 1px var(--rc)}
+.ri-say{font-size:14px;font-weight:600;line-height:1.45}
+.ri-name{font-size:12px;font-weight:800;color:var(--rc);margin-top:8px}.ri-name span{opacity:.6;font-weight:600}
+.ri-ex{font-size:11px;color:#94a3b8;margin-top:2px}
+.ri-hint{text-align:center;color:#64748b;font-size:13px;padding:18px}
+.grp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px}
+.grp-tile{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);color:#e2e8f0;text-align:left;transition:all .2s}
+.grp-tile:hover{border-color:var(--gc);background:color-mix(in srgb,var(--gc) 10%,transparent)}
+.grp-ico{font-size:20px}.grp-name{flex:1;font-size:13px;font-weight:600}.grp-n{font-size:11px;color:#64748b}
+.mini-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.mini-card{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);cursor:pointer;transition:all .2s}
+.mini-card:hover{border-color:rgba(251,191,36,.5);background:rgba(251,191,36,.06)}
+.mini-emoji{font-size:24px}.mini-name{font-size:13px;font-weight:700;color:#f1f5f9}
+.mini-sub{font-size:11px;color:#94a3b8;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+.subj-chips,.major-chips,.field-tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:18px}
+.subj-chip{padding:9px 16px;border-radius:999px;font-size:14px;font-weight:700;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:#94a3b8;transition:all .2s}
+.subj-chip:hover{border-color:var(--sc);color:#e2e8f0}
+.subj-chip.on{background:var(--sc);border-color:var(--sc);color:#fff}
+.subj-info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;margin-bottom:20px}
+.subj-info{padding:16px 18px;border-radius:14px;background:color-mix(in srgb,var(--sc) 9%,#1e293b);border:1px solid color-mix(in srgb,var(--sc) 30%,transparent)}
+.subj-info-h{display:flex;align-items:center;gap:8px;font-size:18px}.subj-info-h b{color:var(--sc)}
+.subj-info-d{font-size:13px;color:#cbd5e1;margin:6px 0 12px}
+.subj-info-l{font-size:11px;color:#94a3b8;margin-bottom:6px;font-weight:700}
+.subj-info-k{font-size:11px;color:#64748b;margin-top:10px}
+.subj-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;color:#94a3b8;font-size:13px}
+.subj-bar-l{display:flex;align-items:center;flex-wrap:wrap;gap:6px}.subj-bar-l b{color:#f1f5f9;font-size:16px}
+.subj-bar-r{display:flex;gap:8px}
+.subj-bar select{padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:#1e293b;color:#e2e8f0;font-family:inherit;font-size:12px}
+.callout{padding:14px 18px;border-radius:12px;background:rgba(96,165,250,.07);border:1px solid rgba(96,165,250,.2);color:#cbd5e1;font-size:13px;line-height:1.7;margin-bottom:16px}
+.field-tab{padding:9px 16px;border-radius:12px;font-size:14px;font-weight:700;border:1px solid rgba(255,255,255,.1);background:transparent;color:#94a3b8}
+.field-tab.on{background:var(--fc);border-color:var(--fc);color:#fff}
+.major-chip{padding:7px 14px;border-radius:10px;font-size:13px;font-weight:600;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:#cbd5e1;transition:all .2s}
+.major-chip:hover{border-color:var(--fc)}
+.major-chip.on{background:color-mix(in srgb,var(--fc) 22%,transparent);border-color:var(--fc);color:#fff}
+.major-head{margin:8px 0 16px;padding:22px 24px;border-radius:18px;background:linear-gradient(135deg,color-mix(in srgb,var(--fc) 20%,transparent),transparent);border:1px solid color-mix(in srgb,var(--fc) 35%,transparent);scroll-margin-top:120px}
+.major-field{font-size:12px;color:var(--fc);font-weight:700}
+.major-head h3{font-size:24px;font-weight:800;margin:4px 0 10px}
+.major-stats{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:#94a3b8}.major-stats b{color:#f1f5f9}
+.major-two{display:grid;grid-template-columns:1fr 1.3fr;gap:16px}
+.rec-subj{padding:10px 12px;border-radius:10px;margin-bottom:8px;cursor:pointer;background:color-mix(in srgb,var(--sc) 10%,transparent);border:1px solid color-mix(in srgb,var(--sc) 25%,transparent);transition:all .2s}
+.rec-subj:hover{border-color:var(--sc)}
+.rec-subj-h{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:#f1f5f9}.rec-subj-h b{color:var(--sc)}
+.rec-subj-n{font-size:11px;color:#94a3b8;white-space:nowrap}
+.rec-subj-c{font-size:12px;color:#94a3b8;margin-top:3px}
+.sim-chip{padding:6px 10px;border-radius:8px;font-size:12px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.03);color:#cbd5e1}
+.sim-chip:hover{border-color:#60a5fa;color:#fff}
+@media (max-width:768px){
+  .entry-grid{grid-template-columns:1fr 1fr}
+  .ri-grid{grid-template-columns:1fr 1fr}
+  .major-two{grid-template-columns:1fr}
+  .subj-bar-r{width:100%}.subj-bar-r select{flex:1}
+}
+@media (max-width:480px){.ri-grid{grid-template-columns:1fr}}
+.super-nav-link,.super-nav-logo span,.nav-logo-text{white-space:nowrap}
+@media (max-width:768px){.super-nav-links{overflow-x:auto}.nav-logo-text{display:none}.entry{padding:12px 8px}.entry small{display:none}}
 
 /* 페이드 인 애니메이션 */
 @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
@@ -640,38 +729,52 @@ const JOBS = [
 // 상태 관리
 // ═══════════════════════════════════════
 let currentPage = { type: "dashboard" };
-let dashboardFilter = "전체";
-let dashboardSearch = "";
 let detailTab = "info";
 
 function navigate(type, data) {
+  pageHistory.push(currentPage); if (pageHistory.length > 40) pageHistory.shift();
   if (type === "dashboard") currentPage = { type: "dashboard" };
   else if (type === "detail") { currentPage = { type: "detail", job: data }; detailTab = "info"; }
-  else if (type === "subject") currentPage = { type: "subject", selected: data || "수학" };
-  else if (type === "major") currentPage = { type: "major", selected: data || Object.keys(MAJORS)[0] };
+  else if (type === "subject") currentPage = subjInit(data);
+  else if (type === "major") currentPage = majorInit(data);
   else if (type === "path") currentPage = { type: "path", selected: data || null };
-  else if (type === "db") currentPage = { type: "db" };
+  else if (type === "db") {
+    if (data && typeof data === "object") dbQ = { q: "", g: "", ed: "", ri: "", ol: "", sort: dbQ.sort, limit: 60, ...data };
+    currentPage = { type: "db" };
+  }
   else if (type === "dbdetail") { currentPage = { type: "dbdetail", code: data }; dbSexView = "all"; }
   render();
   window.scrollTo({ top: 0, behavior: "smooth" });
+}
+let pageHistory = [];
+function goBack(fallback) {
+  const prev = pageHistory.pop();
+  if (!prev) return navigate(fallback || "dashboard");
+  currentPage = prev; render(); window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 // ═══════════════════════════════════════
 // 렌더링
 // ═══════════════════════════════════════
+function pageHtml() {
+  const t = currentPage.type;
+  if (t === "dashboard") return renderDashboard();
+  if (t === "detail") return renderDetail();
+  if (t === "subject") return renderSubjectPage();
+  if (t === "major") return renderMajorPage();
+  if (t === "path") return renderPathPage();
+  if (t === "db") return renderDbPage();
+  if (t === "dbdetail") return renderDbDetail();
+  return "";
+}
 function render() {
   renderNav();
   const app = document.getElementById("app");
-  if (currentPage.type === "dashboard") app.innerHTML = renderDashboard();
-  else if (currentPage.type === "detail") app.innerHTML = renderDetail();
-  else if (currentPage.type === "subject") app.innerHTML = renderSubjectPage();
-  else if (currentPage.type === "major") app.innerHTML = renderMajorPage();
-  else if (currentPage.type === "path") app.innerHTML = renderPathPage();
-  else if (currentPage.type === "db") app.innerHTML = renderDbPage();
-  else if (currentPage.type === "dbdetail") app.innerHTML = renderDbDetail();
+  app.innerHTML = pageHtml();
   app.className = "fade-in";
   bindEvents();
 }
+render.page = pageHtml;
 
 function renderNav() {
   const tabs = [
@@ -688,61 +791,6 @@ function renderNav() {
   ).join("");
 }
 
-// ── 대시보드 ──
-function renderDashboard() {
-  const cats = ["전체", ...Object.keys(CATEGORIES)];
-  const filtered = JOBS.filter(j => {
-    if (dashboardFilter !== "전체" && j.category !== dashboardFilter) return false;
-    if (dashboardSearch && !j.name.includes(dashboardSearch) && !j.oneliner.includes(dashboardSearch) && !j.category.includes(dashboardSearch)) return false;
-    return true;
-  });
-  return `
-    <div class="container">
-      <div style="text-align:center;margin-bottom:32px">
-        <h1 class="page-title">어떤 직업이 나를 기다리고 있을까?</h1>
-        <p class="page-subtitle">20개 직업을 탐색하고, 공부와 미래를 연결해 보세요</p>
-      </div>
-      <div class="db-banner" onclick="navigate('db')">
-        <span style="font-size:26px">🔎</span>
-        <div style="flex:1">
-          <div style="font-weight:800;font-size:15px;color:#f1f5f9">전체 직업 DB · 923개 직업</div>
-          <div style="font-size:12px;color:#94a3b8;margin-top:2px">미국 노동부 O*NET·BLS + 한국 워크피디아 공식 통계로 연봉·스킬·업무를 필터로 찾아보세요</div>
-        </div>
-        <span style="color:#60a5fa;font-weight:700;font-size:13px">열기 →</span>
-      </div>
-      <div style="display:flex;justify-content:center;margin-bottom:20px">
-        <input class="search-box" id="searchBox" value="${dashboardSearch}" placeholder="직업 이름, 키워드로 검색 (Enter)" onkeydown="if(event.key==='Enter'){event.preventDefault();dashboardSearch=this.value;updateCardGrid()}" />
-      </div>
-      <div class="filter-group">
-        ${cats.map(c => {
-          const isActive = dashboardFilter === c;
-          const bg = isActive ? (c==="전체" ? "linear-gradient(135deg,#60a5fa,#a78bfa)" : CATEGORIES[c].color) : "transparent";
-          return `<button class="filter-btn ${isActive?'active':''}" style="background:${bg}${isActive?';color:#fff':''}" onclick="setFilter('${c}')">${c!=="전체"?CATEGORIES[c].icon+" ":""}${c}</button>`;
-        }).join("")}
-      </div>
-      <div class="card-grid" id="cardGrid">
-        ${filtered.map(j => {
-          const cat = CATEGORIES[j.category];
-          return `
-          <div class="job-card" onclick="navigate('detail','${j.name}')" onmouseenter="this.style.boxShadow='0 12px 32px ${cat.color}22';this.style.borderColor='${cat.color}44'" onmouseleave="this.style.boxShadow='none';this.style.borderColor='rgba(255,255,255,0.06)'">
-            <div class="job-card-header">
-              <div class="job-card-icon" style="background:${cat.color}22">${j.emoji}</div>
-              <div>
-                <div class="job-card-name">${j.name}</div>
-                <div class="job-card-cat" style="color:${cat.color}">${cat.icon} ${j.category}</div>
-              </div>
-            </div>
-            <div class="job-card-desc">${j.oneliner}</div>
-            <div class="job-card-tags">
-              ${Object.keys(j.subjects).slice(0,3).map(s => `<span class="job-card-tag">${s}</span>`).join("")}
-            </div>
-            <div class="job-card-salary">💰 ${j.salary.entry}만</div>
-          </div>`;
-        }).join("")}
-      </div>
-      ${filtered.length === 0 ? '<div style="text-align:center;padding:48px;color:#64748b">검색 결과가 없습니다</div>' : ''}
-    </div>`;
-}
 
 // ── 직업 상세 ──
 function renderDetail() {
@@ -828,7 +876,7 @@ function renderDetail() {
 
   return `
     <div class="container-sm">
-      <button class="back-btn" onclick="navigate('dashboard')">← 목록으로</button>
+      <button class="back-btn" onclick="goBack('dashboard')">← 뒤로</button>
       <div class="detail-header" style="background:linear-gradient(135deg,${cat.color}22,${cat.color}08);border:1px solid ${cat.color}33">
         <div class="detail-header-row">
           <div class="detail-icon" style="background:${cat.color}33">${job.emoji}</div>
@@ -846,89 +894,7 @@ function renderDetail() {
     </div>`;
 }
 
-// ── 과목 연결 ──
-function renderSubjectPage() {
-  const active = currentPage.selected || "수학";
-  const subj = SUBJECTS[active];
-  const subjectJobs = JOBS.filter(j => j.subjects && j.subjects[active]);
 
-  return `
-    <div class="container-md">
-      <div style="text-align:center;margin-bottom:28px">
-        <h2 class="page-title" style="font-size:24px">"이 과목, 왜 배우는 거예요?"</h2>
-        <p class="page-subtitle">과목을 선택하면 연결된 직업을 볼 수 있어요</p>
-      </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:28px">
-        ${Object.entries(SUBJECTS).map(([name,info]) =>
-          `<button class="subj-page-btn" style="background:${active===name?info.color:'rgba(255,255,255,0.05)'};color:${active===name?'#fff':'#94a3b8'}" onclick="navigate('subject','${name}')">
-            <span>${info.icon}</span> ${name}
-          </button>`
-        ).join("")}
-      </div>
-      <div class="subj-page-info" style="background:${subj.color}11;border:1px solid ${subj.color}22">
-        <span style="font-size:40px">${subj.icon}</span>
-        <h3 style="color:${subj.color};font-size:22px;font-weight:800;margin:8px 0 4px">${active}</h3>
-        <p style="color:#94a3b8;font-size:14px">${subj.desc}</p>
-      </div>
-      <h3 class="section-title">${active}이(가) 필요한 직업 (${subjectJobs.length}개)</h3>
-      ${subjectJobs.map(j => {
-        const jCat = CATEGORIES[j.category];
-        return `
-        <div class="subj-job-item" onclick="navigate('detail','${j.name}')">
-          <div style="display:flex;align-items:center;gap:14px">
-            <span style="font-size:28px">${j.emoji}</span>
-            <div>
-              <div style="color:#f1f5f9;font-weight:700;font-size:15px">${j.name}</div>
-              <div style="color:${subj.color};font-size:12px;font-weight:600;margin-top:2px">${active}: ${j.subjects[active]}</div>
-            </div>
-          </div>
-          <div style="color:${jCat.color};font-size:11px;font-weight:600;background:${jCat.color}11;padding:4px 10px;border-radius:6px">${j.category}</div>
-        </div>`;
-      }).join("")}
-    </div>`;
-}
-
-// ── 전공 탐색 ──
-function renderMajorPage() {
-  const majorNames = Object.keys(MAJORS);
-  const active = currentPage.selected || majorNames[0];
-  const major = MAJORS[active];
-
-  return `
-    <div class="container-md">
-      <div style="text-align:center;margin-bottom:28px">
-        <h2 class="page-title" style="font-size:24px">🎓 대학 전공 탐색</h2>
-        <p class="page-subtitle">전공에서 무엇을 배우고, 어떤 직업으로 이어지는지 알아보세요</p>
-      </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:28px">
-        ${majorNames.map(m =>
-          `<button class="major-page-btn" style="border:${active===m?'none':'1px solid rgba(255,255,255,0.1)'};background:${active===m?'#6366f1':'transparent'};color:${active===m?'#fff':'#94a3b8'}" onclick="navigate('major','${m}')">${m}</button>`
-        ).join("")}
-      </div>
-      <div class="major-grid">
-        <div class="panel">
-          <h3 class="section-title" style="margin-top:0">📖 배우는 과목</h3>
-          ${major.subjects.map((s,i) =>
-            `<div class="major-subj-item"><div class="major-subj-num">${i+1}</div><span style="color:#cbd5e1;font-size:14px">${s}</span></div>`
-          ).join("")}
-        </div>
-        <div class="panel">
-          <h3 class="section-title" style="margin-top:0">💼 연결된 직업</h3>
-          ${major.jobs.map(jName => {
-            const j = JOBS.find(job => job.name === jName);
-            if (!j) return '';
-            return `<div class="major-job-item" onclick="navigate('detail','${jName}')">
-              <span style="font-size:24px">${j.emoji}</span>
-              <div>
-                <div style="color:#f1f5f9;font-size:14px;font-weight:700">${j.name}</div>
-                <div style="color:#64748b;font-size:11px">💰 초봉 ${j.salary.entry}만</div>
-              </div>
-            </div>`;
-          }).join("")}
-        </div>
-      </div>
-    </div>`;
-}
 
 // ── 경로 탐색 ──
 function renderPathPage() {
@@ -993,53 +959,20 @@ function renderPathPage() {
 // ═══════════════════════════════════════
 // 이벤트 바인딩
 // ═══════════════════════════════════════
-let isComposing = false;
 function bindEvents() {
   bindDbEvents();
   const searchBox = document.getElementById("searchBox");
   if (searchBox) {
-    searchBox.addEventListener("compositionstart", () => { isComposing = true; });
-    searchBox.addEventListener("compositionend", (e) => {
-      isComposing = false;
-      dashboardSearch = e.target.value;
-      updateCardGrid();
-    });
-    searchBox.addEventListener("input", (e) => {
-      if (isComposing) return;
-      dashboardSearch = e.target.value;
-      updateCardGrid();
-    });
+    let composing = false;
+    const go = v => { dashQ = v; renderDashSearch(); };
+    searchBox.addEventListener("compositionstart", () => { composing = true; });
+    searchBox.addEventListener("compositionend", e => { composing = false; go(e.target.value); });
+    searchBox.addEventListener("input", e => { if (!composing) go(e.target.value); });
+    renderDashSearch();
   }
-}
-function updateCardGrid() {
-  const filtered = JOBS.filter(j => {
-    if (dashboardFilter !== "전체" && j.category !== dashboardFilter) return false;
-    if (dashboardSearch && !j.name.includes(dashboardSearch) && !j.oneliner.includes(dashboardSearch) && !j.category.includes(dashboardSearch)) return false;
-    return true;
-  });
-  const gridEl = document.getElementById("cardGrid");
-  if (!gridEl) return;
-  if (filtered.length === 0) {
-    gridEl.innerHTML = '<div style="text-align:center;padding:48px;color:#64748b;grid-column:1/-1">검색 결과가 없습니다</div>';
-    return;
-  }
-  gridEl.innerHTML = filtered.map(j => {
-    const cat = CATEGORIES[j.category];
-    return `<div class="job-card" onclick="navigate('detail','${j.name}')" onmouseenter="this.style.boxShadow='0 12px 32px ${cat.color}22';this.style.borderColor='${cat.color}44'" onmouseleave="this.style.boxShadow='none';this.style.borderColor='rgba(255,255,255,0.06)'">
-      <div class="job-card-header"><div class="job-card-icon" style="background:${cat.color}22">${j.emoji}</div><div><div class="job-card-name">${j.name}</div><div class="job-card-cat" style="color:${cat.color}">${cat.icon} ${j.category}</div></div></div>
-      <div class="job-card-desc">${j.oneliner}</div>
-      <div class="job-card-tags">${Object.keys(j.subjects).slice(0,3).map(s => `<span class="job-card-tag">${s}</span>`).join("")}</div>
-      <div class="job-card-salary">💰 ${j.salary.entry}만</div>
-    </div>`;
-  }).join("");
+  renderRiList();
 }
 
-function setFilter(f) {
-  dashboardFilter = f;
-  const app = document.getElementById("app");
-  app.innerHTML = renderDashboard();
-  bindEvents();
-}
 
 function setDetailTab(t) {
   detailTab = t;
@@ -1080,8 +1013,9 @@ function loadDb() {
     .then(d => {
       DB = d; DB.byCode = {};
       d.jobs.forEach(j => { DB.byCode[j.c] = j; });
+      buildLinks();
       dbLoading = false;
-      if (currentPage.type === "db" || currentPage.type === "dbdetail") render();
+      if (["dashboard", "subject", "major", "db", "dbdetail"].includes(currentPage.type)) render();
     })
     .catch(e => { dbError = String(e); dbLoading = false; render(); });
 }
@@ -1258,10 +1192,13 @@ function renderDbDetail() {
   const riRows = RIASEC.map((r, i) => [r.ko, j.ris[i]]);
   return `
     <div class="container-sm">
-      <button class="back-btn" onclick="navigate('db')">← 직업 DB 목록</button>
+      <button class="back-btn" onclick="goBack('db')">← 뒤로</button>
       <div class="detail-header" style="background:linear-gradient(135deg,#6366f122,#6366f108);border:1px solid #6366f133">
-        <h2 class="detail-title">${esc(j.n)}</h2>
-        <div style="color:#94a3b8;font-size:13px;margin-top:4px">${esc(j.e)} · ${esc(j.g)}</div>
+        <div class="detail-header-row" style="margin-bottom:0">
+          <div class="detail-icon" style="background:${groupColor(j.g)}33">${groupIcon(j.g)}</div>
+          <div><h2 class="detail-title">${esc(j.n)}</h2>
+          <div style="color:#94a3b8;font-size:13px;margin-top:4px">${esc(j.e)} · ${esc(j.g)}</div></div>
+        </div>
         <p class="detail-oneliner" style="margin-top:12px">${esc(j.d)}</p>
       </div>
       <div class="db-kpis">
@@ -1270,6 +1207,7 @@ function renderDbDetail() {
         <div class="db-kpi"><div class="db-kpi-l">미국 10년 일자리 전망</div><div class="db-kpi-v">${j.gr == null ? "-" : (j.gr > 0 ? "+" : "") + j.gr + "%"}</div><div class="db-kpi-s">${esc(j.ol || "-")}</div></div>
         <div class="db-kpi"><div class="db-kpi-l">보통 시작 학력</div><div class="db-kpi-v" style="font-size:15px">${esc(j.ed || "-")}</div><div class="db-kpi-s">${j.op ? "연간 채용 약 " + Math.round(j.op * 1000).toLocaleString("ko-KR") + "명(미국)" : ""}</div></div>
       </div>
+      ${renderConnectPanel(j)}
       <div class="panel" style="margin-bottom:16px"><h3 class="section-title">🇰🇷 한국 연봉 (워크피디아)</h3>${krHtml}</div>
       <div class="panel" style="margin-bottom:16px"><h3 class="section-title">🇺🇸 미국 연봉 분포 (BLS)</h3>${usHtml}</div>
       <div class="panel" style="margin-bottom:16px">
@@ -1305,8 +1243,573 @@ function bindDbEvents() {
   updateDbList();
 }
 
+
+// ═══════════════════════════════════════
+// 직업DB 연결: 고교 과목 · 대학 전공 · 대시보드
+// (데이터는 jobs_db.json 그대로 사용 — 여기서는 '연결 규칙'만 정의)
+// ═══════════════════════════════════════
+
+// 직군(DB.meta.groups) 아이콘·색
+const GROUP_ICON = {
+  "관리직": "👔", "경영·재무": "📊", "컴퓨터·수학": "💻", "건축·공학": "🏗️", "과학 연구": "🔬",
+  "상담·사회복지": "🤝", "법률": "⚖️", "교육·도서관": "📚", "예술·디자인·미디어·스포츠": "🎨",
+  "보건의료 전문": "🩺", "보건의료 지원": "🩹", "경찰·소방·보안": "🚒", "조리·음식 서비스": "🍳",
+  "건물 관리·청소": "🧹", "돌봄·미용·여가 서비스": "💇", "판매·영업": "🛍️", "사무·행정": "🗂️",
+  "농림어업": "🌾", "건설·채굴": "🧱", "설치·정비·수리": "🔧", "생산·제조": "🏭", "운송·물류": "🚚",
+};
+const PALETTE = ["#60a5fa", "#a78bfa", "#f472b6", "#34d399", "#fbbf24", "#f87171", "#38bdf8", "#c084fc", "#4ade80", "#fb923c", "#2dd4bf", "#e879f9"];
+const groupColor = g => PALETTE[Math.max(0, (DB ? DB.meta.groups.indexOf(g) : 0)) % PALETTE.length];
+const groupIcon = g => GROUP_ICON[g] || "💼";
+
+// 흥미유형(RIASEC) 학생용 설명
+const RIASEC_KID = {
+  R: { say: "직접 만들고, 고치고, 몸을 움직이는 게 좋아", ex: "정비사, 요리사, 엔지니어" },
+  I: { say: "왜 그런지 궁금하고, 파고들어 알아내는 게 좋아", ex: "연구원, 데이터 과학자, 의사" },
+  A: { say: "나만의 방식으로 표현하고 만드는 게 좋아", ex: "디자이너, 작가, PD" },
+  S: { say: "사람을 돕고, 가르치고, 이야기 나누는 게 좋아", ex: "교사, 간호사, 상담사" },
+  E: { say: "앞장서서 이끌고, 설득하고, 도전하는 게 좋아", ex: "경영자, 마케터, 변호사" },
+  C: { say: "꼼꼼하게 정리하고, 규칙대로 처리하는 게 좋아", ex: "회계사, 사무원, 데이터 관리자" },
+};
+
+// 고교 교과 ↔ O*NET '필요한 지식' 영역 연결
+// 2022 개정 교육과정 선택과목명 기준 (학교마다 개설 과목은 다를 수 있음)
+const SUBJECT_LINKS = [
+  { id: "국어", icon: "📝", color: "#ef4444", kn: ["모국어(국어)", "의사소통·미디어"],
+    desc: "글을 정확히 읽고, 생각을 말과 글로 전달하는 힘",
+    courses: ["화법과 언어", "독서와 작문", "문학", "주제 탐구 독서", "매체 의사소통", "직무 의사소통"] },
+  { id: "수학", icon: "📐", color: "#6366f1", kn: ["수학"],
+    desc: "수량을 계산하고, 규칙을 찾고, 논리적으로 문제를 푸는 힘",
+    courses: ["대수", "미적분Ⅰ", "확률과 통계", "기하", "미적분Ⅱ", "경제 수학", "인공지능 수학", "실용 통계"] },
+  { id: "정보", icon: "💻", color: "#10b981", kn: ["컴퓨터·전자", "통신"],
+    desc: "컴퓨터·소프트웨어·데이터를 이해하고 다루는 힘",
+    courses: ["정보", "인공지능 기초", "데이터 과학", "소프트웨어와 생활"] },
+  { id: "물리학", icon: "⚡", color: "#f97316", kn: ["물리", "공학·기술", "기계"],
+    desc: "힘·에너지·전기의 원리로 기계와 장치를 이해하는 힘",
+    courses: ["물리학", "역학과 에너지", "전자기와 양자", "로봇과 공학세계"] },
+  { id: "화학", icon: "🧪", color: "#14b8a6", kn: ["화학"],
+    desc: "물질이 무엇으로 이루어지고 어떻게 바뀌는지 이해하는 힘",
+    courses: ["화학", "물질과 에너지", "화학 반응의 세계"] },
+  { id: "생명과학", icon: "🧬", color: "#22c55e", kn: ["생물", "의학·치의학"],
+    desc: "생명체와 사람 몸이 어떻게 움직이는지 이해하는 힘",
+    courses: ["생명과학", "세포와 물질대사", "생물의 유전"] },
+  { id: "지구과학·지리", icon: "🌏", color: "#0ea5e9", kn: ["지리"],
+    desc: "땅·바다·대기와 장소의 특징을 이해하는 힘",
+    courses: ["지구과학", "지구시스템과학", "세계시민과 지리", "한국지리 탐구", "기후변화와 환경생태"] },
+  { id: "사회·문화·심리", icon: "🧠", color: "#8b5cf6", kn: ["사회·인류학", "심리", "치료·상담"],
+    desc: "사람의 마음과 행동, 집단과 문화를 이해하는 힘",
+    courses: ["사회와 문화", "사회문제 탐구", "현대사회와 윤리"] },
+  { id: "정치·법", icon: "🏛️", color: "#a855f7", kn: ["법·행정"],
+    desc: "법과 제도, 정부가 일하는 방식을 이해하는 힘",
+    courses: ["정치", "법과 사회", "국제 관계의 이해"] },
+  { id: "경제", icon: "💹", color: "#eab308", kn: ["경제·회계", "영업·마케팅"],
+    desc: "돈의 흐름, 시장, 기업 활동을 이해하는 힘",
+    courses: ["경제", "금융과 경제생활", "경제 수학"] },
+  { id: "역사", icon: "📜", color: "#d97706", kn: ["역사·고고학"],
+    desc: "과거의 기록에서 오늘을 읽어 내는 힘",
+    courses: ["한국사", "세계사", "동아시아 역사 기행", "역사로 탐구하는 현대 세계"] },
+  { id: "윤리·철학", icon: "🤔", color: "#64748b", kn: ["철학·신학"],
+    desc: "옳고 그름, 삶의 의미를 깊이 생각하는 힘",
+    courses: ["현대사회와 윤리", "윤리와 사상", "인문학과 윤리"] },
+  { id: "미술·음악", icon: "🎨", color: "#ec4899", kn: ["디자인", "예술"],
+    desc: "보이는 것과 들리는 것으로 표현하고 디자인하는 힘",
+    courses: ["미술", "음악", "미술 창작", "음악 연주와 창작", "미술 감상과 비평"] },
+  { id: "기술·가정", icon: "🛠️", color: "#84cc16", kn: ["건축·건설", "생산·가공", "식품 생산"],
+    desc: "물건을 짓고, 만들고, 먹거리를 생산하는 과정을 이해하는 힘",
+    courses: ["기술·가정", "창의 공학 설계", "생활과학 탐구", "로봇과 공학세계"] },
+];
+const SUBJ_BY_ID = Object.fromEntries(SUBJECT_LINKS.map(s => [s.id, s]));
+// 예전 과목 이름(심층 가이드에서 넘어올 때) → 새 과목
+const SUBJ_ALIAS = { 물리: ["물리학"], 생물: ["생명과학"], 과학: ["물리학", "화학", "생명과학"], 사회: ["사회·문화·심리"], 영어: [], 체육: [] };
+const KN_MIN = 3.0; // 이 점수(1~5) 이상이면 '중요한 지식'으로 연결
+
+// 한 직업이 어떤 과목과 얼마나 연결되는지: [{s, v(최고 중요도), kn(지식명)}]
+function subjectsOfJob(j) {
+  const out = [];
+  SUBJECT_LINKS.forEach(s => {
+    let best = null;
+    j.kn.forEach(([name, v]) => { if (s.kn.includes(name) && v >= KN_MIN && (!best || v > best[1])) best = [name, v]; });
+    if (best) out.push({ s, kn: best[0], v: best[1] });
+  });
+  return out.sort((a, b) => b.v - a.v);
+}
+
+// 대학 전공 → 이어지는 직업 (직업DB의 직업 이름으로 연결, 선생님 참고용 큐레이션)
+const MAJOR_FIELDS = [
+  { id: "인문", icon: "📖", color: "#f59e0b" }, { id: "사회", icon: "🏛️", color: "#8b5cf6" },
+  { id: "경영·경제", icon: "📊", color: "#10b981" }, { id: "교육", icon: "🍎", color: "#f97316" },
+  { id: "공학", icon: "⚙️", color: "#3b82f6" }, { id: "자연", icon: "🔬", color: "#14b8a6" },
+  { id: "의약·보건", icon: "🩺", color: "#ef4444" }, { id: "예체능", icon: "🎨", color: "#ec4899" },
+  { id: "생활·서비스", icon: "🍳", color: "#84cc16" },
+];
+const MAJOR_LINKS = [
+  // 인문
+  { name: "국어국문·문예창작", field: "인문", alias: [], learn: ["국어학", "현대문학", "고전문학", "창작 실습", "글쓰기"],
+    jobs: ["작가·저술가", "시인·작사가·창작 작가", "편집자", "기자·뉴스 해설가", "테크니컬 라이터", "교정원", "고등학교 교사"] },
+  { name: "영어영문·외국어", field: "인문", alias: [], learn: ["영어학", "영미문학", "통번역 실습", "언어와 문화", "회화·작문"],
+    jobs: ["통역사·번역가", "성인 기초교육·한국어(외국어) 강사", "대학교수(영어영문학)", "여행 인솔자", "포워더(국제 운송 주선인)", "항공기 객실승무원"] },
+  { name: "사학·고고학", field: "인문", alias: [], learn: ["한국사", "세계사", "고고학 개론", "사료 강독", "박물관학"],
+    jobs: ["역사학자", "인류학자·고고학자", "큐레이터(학예사)", "기록물 관리사(아키비스트)", "박물관 보존·복원 전문가", "대학교수(역사학)"] },
+  { name: "문헌정보학", field: "인문", alias: [], learn: ["정보조직론", "기록관리학", "데이터 큐레이션", "도서관 경영"],
+    jobs: ["사서", "기록물 관리사(아키비스트)", "전자문서 관리 전문가", "큐레이터(학예사)", "대학교수(문헌정보학)"] },
+  { name: "철학·종교학", field: "인문", alias: [], learn: ["논리학", "윤리학", "동서양 철학사", "종교와 문화"],
+    jobs: ["대학교수(철학·종교학)", "성직자", "작가·저술가", "종교 교육·활동 책임자"] },
+  // 사회
+  { name: "법학", field: "사회", alias: ["법학"], learn: ["헌법", "민법", "형법", "행정법", "상법", "소송법"],
+    jobs: ["변호사", "판사", "재판연구원(로클럭)", "법률 사무원(패럴리걸)", "중재인·조정인", "컴플라이언스(준법) 관리자", "관세사"] },
+  { name: "행정학·정치외교", field: "사회", alias: ["행정학"], learn: ["행정학개론", "정책학", "국제정치", "재무행정", "지방자치"],
+    jobs: ["정치학자", "입법의원(국회·지방의원)", "법원·관공서 사무원", "예산 분석가", "도시·지역 계획가", "세관·출입국 심사관", "재난관리 책임자"] },
+  { name: "경찰행정·소방", field: "사회", alias: ["경찰행정학"], learn: ["범죄학", "형사법", "수사학", "경찰학개론", "재난관리"],
+    jobs: ["경찰관(순찰)", "형사·범죄 수사관", "과학수사 요원(법과학 기술자)", "소방관", "교도관", "보호관찰관", "디지털 포렌식 분석가"] },
+  { name: "심리학", field: "사회", alias: ["심리학"], learn: ["상담심리", "임상심리", "발달심리", "인지심리", "심리검사·통계"],
+    jobs: ["임상·상담 심리학자", "산업·조직 심리학자", "학교 심리학자", "정신건강 상담사", "진로·학업 상담사", "신경심리학자", "설문조사 연구원"] },
+  { name: "사회학·사회복지", field: "사회", alias: [], learn: ["사회학개론", "사회복지실천론", "사회조사방법", "복지정책", "가족복지"],
+    jobs: ["사회학자", "아동·가족·학교 사회복지사", "의료 사회복지사", "정신건강 사회복지사", "사회복지 서비스 관리자", "중독 상담사", "지역사회 건강 활동가"] },
+  { name: "미디어·광고홍보", field: "사회", alias: ["미디어학"], learn: ["저널리즘", "영상제작", "광고기획", "디지털마케팅", "미디어 리터러시"],
+    jobs: ["기자·뉴스 해설가", "PD·감독(프로듀서)", "아나운서·라디오 DJ", "홍보 전문가(PR)", "광고·판촉 관리자", "검색 마케팅 전략가", "영상 편집자"] },
+  // 경영·경제
+  { name: "경영학", field: "경영·경제", alias: ["경영학"], learn: ["마케팅원론", "재무관리", "조직행동론", "경영전략", "회계원리", "인사관리"],
+    jobs: ["경영 컨설턴트(경영 분석가)", "마케팅 관리자", "인사 관리자", "인사 담당자", "프로젝트 관리자(PM)", "시장조사 분석가·마케팅 전문가", "도·소매 상품 바이어(MD)", "최고경영자(CEO)"] },
+  { name: "경제학·금융", field: "경영·경제", alias: ["금융학"], learn: ["미시경제", "거시경제", "계량경제", "투자론", "금융시장론"],
+    jobs: ["경제학자", "금융·투자 분석가(애널리스트)", "신용 분석가", "투자펀드 매니저", "개인 재무설계사(PB)", "금융 리스크 전문가", "대출 심사역", "보험 언더라이터(인수심사역)"] },
+  { name: "회계·세무", field: "경영·경제", alias: ["회계학"], learn: ["중급회계", "원가회계", "세법", "회계감사", "재무제표분석"],
+    jobs: ["회계사·감사인", "세무 조사관·징수원", "세금 신고 대리인", "예산 분석가", "재무 관리자", "경리·회계 사무원"] },
+  { name: "무역·물류", field: "경영·경제", alias: [], learn: ["국제무역론", "무역실무", "물류관리", "공급망관리", "관세론"],
+    jobs: ["물류 분석가", "포워더(국제 운송 주선인)", "공급망(SCM) 관리자", "구매 담당자", "관세사", "운송·보관·유통(물류) 관리자"] },
+  { name: "관광·호텔경영", field: "경영·경제", alias: [], learn: ["관광학개론", "호텔경영", "컨벤션기획", "서비스경영", "외국어 실무"],
+    jobs: ["숙박시설 관리자", "관광 가이드", "여행 인솔자", "행사·컨벤션 기획자", "컨시어지", "외식업 관리자"] },
+  // 교육
+  { name: "교육학·교원", field: "교육", alias: ["교육학"], learn: ["교육심리학", "교육과정론", "교육방법", "교육평가", "교육철학"],
+    jobs: ["초등학교 교사", "중학교 교사", "고등학교 교사", "교육과정 개발 전문가(교수설계자)", "진로·학업 상담사", "기업 교육 전문가", "초·중·고 학교 관리자(교장·교감)"] },
+  { name: "유아교육·아동학", field: "교육", alias: [], learn: ["아동발달", "유아교육과정", "놀이지도", "부모교육", "아동복지"],
+    jobs: ["유치원 교사", "유치원·어린이집 교사(보육교사)", "유치원·어린이집 원장", "특수교사(유아)", "아동·가족·학교 사회복지사"] },
+  { name: "특수교육", field: "교육", alias: [], learn: ["특수교육학개론", "장애아 심리", "개별화교육", "보조공학", "행동지원"],
+    jobs: ["특수교사(초등)", "특수교사(중학교)", "특수교사(고등학교)", "특수체육 교사", "특수교육 보조원", "언어치료사"] },
+  // 공학
+  { name: "컴퓨터공학·소프트웨어", field: "공학", alias: ["컴퓨터공학", "소프트웨어학"], learn: ["자료구조", "알고리즘", "운영체제", "데이터베이스", "네트워크", "소프트웨어공학"],
+    jobs: ["소프트웨어 개발자", "컴퓨터 프로그래머", "웹 개발자", "소프트웨어 품질보증(QA)·테스터", "컴퓨터 시스템 엔지니어(아키텍트)", "데이터베이스 설계자(아키텍트)", "네트워크·시스템 관리자", "게임 기획자(디자이너)", "IT 프로젝트 관리자(PM)", "블록체인 엔지니어"] },
+  { name: "인공지능·데이터과학", field: "공학", alias: ["인공지능학"], learn: ["머신러닝", "딥러닝", "확률·통계", "선형대수", "데이터 시각화", "자연어처리"],
+    jobs: ["데이터 과학자", "컴퓨터·정보과학 연구원", "비즈니스 인텔리전스(BI) 분석가", "통계학자", "데이터웨어하우스 전문가", "운영과학(OR) 분석가", "생물정보학 기술자", "금융 퀀트 분석가"] },
+  { name: "정보보안", field: "공학", alias: [], learn: ["암호학", "네트워크 보안", "시스템 해킹", "디지털 포렌식", "보안 관제"],
+    jobs: ["정보보안 분석가", "정보보안 엔지니어", "모의해킹 전문가(침투 테스터)", "디지털 포렌식 분석가", "보안관리 전문가", "네트워크 설계자(아키텍트)"] },
+  { name: "전기·전자·반도체", field: "공학", alias: [], learn: ["회로이론", "전자기학", "반도체공학", "디지털 논리", "신호와 시스템"],
+    jobs: ["전기 공학자", "전자 공학자", "컴퓨터 하드웨어 엔지니어", "반도체 공정 기술원", "전기·전자 공학 기술자", "통신 엔지니어링 전문가", "광공학(포토닉스) 엔지니어", "전력 계통 운영원(급전원)"] },
+  { name: "기계·자동차·로봇", field: "공학", alias: [], learn: ["정역학·동역학", "열역학", "유체역학", "기계설계", "제어공학"],
+    jobs: ["기계 공학자", "자동차 공학자", "로봇 공학자", "메카트로닉스 엔지니어", "기계 공학 기술자", "로봇 기술자", "MEMS(초소형 기계) 엔지니어", "기계 제도사"] },
+  { name: "항공우주·조선", field: "공학", alias: [], learn: ["항공역학", "추진공학", "구조역학", "선박설계", "비행역학"],
+    jobs: ["항공우주 공학자", "항공우주 공학 기술자", "조선 공학자·선박 설계자", "항공기 정비사", "항공기 조종사(여객기)", "항공교통관제사"] },
+  { name: "화학공학·신소재", field: "공학", alias: [], learn: ["화공열역학", "반응공학", "재료과학", "고분자공학", "공정설계"],
+    jobs: ["화학 공학자", "재료 공학자", "재료 과학자", "나노시스템 엔지니어", "화학 공장 운전원", "정유 공정 운전원", "품질관리(QC) 분석원"] },
+  { name: "건축학", field: "공학", alias: ["건축학"], learn: ["건축설계", "건축구조", "건축환경", "건축역사", "도시설계"],
+    jobs: ["건축가", "실내 디자이너(인테리어)", "조경가", "건축·토목 제도사(CAD 설계원)", "건축물 검사원", "건설 관리자", "대학교수(건축학)"] },
+  { name: "토목·도시공학", field: "공학", alias: [], learn: ["구조역학", "토질역학", "수리학", "교통공학", "측량학"],
+    jobs: ["토목 공학자", "교통 공학자", "상하수도 공학자", "도시·지역 계획가", "측량사", "토목 공학 기술자", "교통 계획가"] },
+  { name: "환경·에너지공학", field: "공학", alias: ["환경공학"], learn: ["대기오염", "수질관리", "신재생에너지", "환경영향평가", "기후변화"],
+    jobs: ["환경 공학자", "에너지 공학자", "태양광 에너지 시스템 엔지니어", "풍력 에너지 엔지니어", "원자력 공학자", "환경 공학 기술자", "기후변화 정책 분석가", "에너지 진단사"] },
+  { name: "산업공학", field: "공학", alias: [], learn: ["생산관리", "품질경영", "경영과학", "인간공학", "물류·공급망"],
+    jobs: ["산업 공학자", "물류 엔지니어", "운영과학(OR) 분석가", "인간공학 전문가", "품질관리 시스템 관리자", "공급망(SCM) 관리자", "생산 관리자", "제조 공학자"] },
+  { name: "생명공학·의공학", field: "공학", alias: [], learn: ["분자생물학", "생화학", "유전공학", "의료기기", "바이오공정"],
+    jobs: ["생명공학·의공학자", "생화학자·생물물리학자", "유전학자", "분자·세포 생물학자", "생물학 시험원", "밸리데이션 엔지니어", "규제관리(RA) 전문가"] },
+  // 자연
+  { name: "수학·통계학", field: "자연", alias: [], learn: ["해석학", "선형대수", "확률론", "수리통계", "회귀분석"],
+    jobs: ["수학자", "통계학자", "보험계리사", "데이터 과학자", "운영과학(OR) 분석가", "생물통계학자", "금융 퀀트 분석가", "고등학교 교사"] },
+  { name: "물리·천문학", field: "자연", alias: [], learn: ["역학", "전자기학", "양자역학", "열·통계물리", "천체물리"],
+    jobs: ["물리학자", "천문학자", "대기과학자(기상학자)", "광공학(포토닉스) 엔지니어", "원자력 공학자", "대학교수(물리학)"] },
+  { name: "화학", field: "자연", alias: [], learn: ["일반화학", "유기화학", "물리화학", "분석화학", "생화학"],
+    jobs: ["화학자", "화학 시험원", "재료 과학자", "식품 과학자·기술자", "품질관리(QC) 분석원", "과학수사 요원(법과학 기술자)"] },
+  { name: "생명과학", field: "자연", alias: [], learn: ["세포생물학", "유전학", "미생물학", "생태학", "분자생물학"],
+    jobs: ["생물학자", "미생물학자", "분자·세포 생물학자", "유전학자", "동물학자·야생동물 생물학자", "생물정보학자", "의학 연구원", "생물학 시험원"] },
+  { name: "지구·환경과학", field: "자연", alias: [], learn: ["지질학", "대기과학", "해양학", "원격탐사", "환경과학"],
+    jobs: ["지구과학자(지질학자)", "대기과학자(기상학자)", "수문학자", "환경 과학자", "원격탐사 과학자·기술자", "자연보전 과학자", "지리학자"] },
+  { name: "식품영양학", field: "자연", alias: [], learn: ["영양학", "식품화학", "식품위생", "임상영양", "단체급식관리"],
+    jobs: ["영양사", "식품 과학자·기술자", "식품과학 시험원", "보건교육 전문가", "셰프(주방장)"] },
+  { name: "농림·동물자원", field: "자연", alias: [], learn: ["작물학", "토양학", "동물자원학", "산림학", "스마트팜"],
+    jobs: ["동물 과학자", "토양·식물 과학자", "농업 공학자", "정밀농업 기술자", "산림 관리자(산림 전문가)", "농장·목장 경영자"] },
+  // 의약·보건
+  { name: "의예과(의학)", field: "의약·보건", alias: ["의학"], learn: ["해부학", "생리학", "병리학", "약리학", "임상실습"],
+    jobs: ["가정의학과 전문의", "내과 전문의", "소아청소년과 전문의", "정신건강의학과 전문의", "응급의학과 전문의", "정형외과 전문의", "영상의학과 전문의", "의학 연구원"] },
+  { name: "치의예과", field: "의약·보건", alias: [], learn: ["구강해부학", "치과재료학", "구강병리학", "치과보철학", "임상실습"],
+    jobs: ["치과의사", "구강악안면외과 전문의", "치과교정과 전문의", "보철과 전문의"] },
+  { name: "한의예과", field: "의약·보건", alias: [], learn: ["한의학원론", "본초학", "침구학", "방제학", "해부·생리학"],
+    jobs: ["침술사(한의사)"] },
+  { name: "약학", field: "의약·보건", alias: ["약학"], learn: ["약물학", "약제학", "생약학", "임상약학", "독성학"],
+    jobs: ["약사", "의학 연구원", "임상연구 코디네이터", "규제관리(RA) 전문가"] },
+  { name: "간호학", field: "의약·보건", alias: ["간호학"], learn: ["기본간호학", "성인간호학", "아동간호학", "정신간호학", "지역사회간호학"],
+    jobs: ["간호사", "중환자 간호사", "전문간호사(NP)", "조산 전문간호사(조산사)", "정신전문 전문간호사", "보건교육 전문가", "대학교수(간호학)"] },
+  { name: "수의예과", field: "의약·보건", alias: [], learn: ["수의해부학", "수의생리학", "수의병리학", "동물질병학", "임상실습"],
+    jobs: ["수의사", "수의 테크니션(동물보건사)", "동물 과학자"] },
+  { name: "물리·작업·언어치료", field: "의약·보건", alias: ["물리치료학"], learn: ["운동치료학", "신경계 재활", "근골격계 재활", "작업수행", "언어발달"],
+    jobs: ["물리치료사", "작업치료사", "언어치료사", "운동생리학자(운동처방사)", "선수 트레이너(운동처방·재활)", "청능사(청각 전문가)", "재활 상담사"] },
+  { name: "임상병리·방사선", field: "의약·보건", alias: [], learn: ["임상화학", "혈액학", "방사선물리", "의료영상", "핵의학"],
+    jobs: ["임상병리사", "방사선사", "초음파 검사사", "MRI 기술자", "핵의학 기술자", "방사선 치료사", "치과위생사", "응급구조사(파라메딕)"] },
+  { name: "보건행정·의료정보", field: "의약·보건", alias: [], learn: ["보건행정", "의료정보학", "역학", "보건통계", "의료법규"],
+    jobs: ["의료·보건 서비스 관리자", "보건의료정보 관리사", "의료정보 전문가", "의무기록사", "임상 데이터 관리자", "역학자"] },
+  // 예체능
+  { name: "시각·산업디자인", field: "예체능", alias: ["디자인학"], learn: ["시각디자인", "제품디자인", "타이포그래피", "UX디자인", "색채학"],
+    jobs: ["그래픽 디자이너", "제품·산업 디자이너", "웹·UI 디자이너", "아트 디렉터", "비주얼 머천다이저(VMD)", "무대·전시 디자이너"] },
+  { name: "패션디자인", field: "예체능", alias: [], learn: ["패션디자인", "의복구성", "패턴", "섬유소재", "패션마케팅"],
+    jobs: ["패션 디자이너", "의류 패턴사", "비주얼 머천다이저(VMD)", "도·소매 상품 바이어(MD)", "모델"] },
+  { name: "미술·애니메이션", field: "예체능", alias: [], learn: ["드로잉", "회화·조소", "애니메이션", "디지털 아트", "미술사"],
+    jobs: ["화가·조각가·일러스트레이터", "특수효과 아티스트·애니메이터", "공예가", "미술치료사", "큐레이터(학예사)"] },
+  { name: "음악", field: "예체능", alias: [], learn: ["화성학", "작곡", "실기", "음악사", "음향학"],
+    jobs: ["음악가·가수", "지휘자·작곡가", "음향 엔지니어", "음악치료사", "악기 수리·조율사", "대학교수(미술·연극·음악)"] },
+  { name: "연극영화·방송영상", field: "예체능", alias: [], learn: ["연기", "연출", "촬영", "편집", "시나리오"],
+    jobs: ["배우", "PD·감독(프로듀서)", "촬영기사(카메라 감독)", "영상 편집자", "캐스팅 디렉터", "조명 기술자", "분장사(메이크업 아티스트)"] },
+  { name: "체육·스포츠과학", field: "예체능", alias: [], learn: ["운동생리학", "스포츠심리", "트레이닝방법", "스포츠의학", "체육교육"],
+    jobs: ["운동선수", "스포츠 코치·스카우트", "피트니스 트레이너·그룹운동 강사", "선수 트레이너(운동처방·재활)", "운동생리학자(운동처방사)", "특수체육 교사", "심판"] },
+  // 생활·서비스
+  { name: "조리·외식", field: "생활·서비스", alias: [], learn: ["조리실무", "제과제빵", "식품위생", "메뉴개발", "외식경영"],
+    jobs: ["셰프(주방장)", "식당 요리사", "제빵사·제과사", "외식업 관리자", "바리스타", "영양사"] },
+  { name: "뷰티·미용", field: "생활·서비스", alias: [], learn: ["헤어디자인", "피부미용", "메이크업", "네일아트", "뷰티경영"],
+    jobs: ["헤어 디자이너(미용사)", "피부관리사", "분장사(메이크업 아티스트)", "네일 아티스트"] },
+  { name: "항공서비스·관광", field: "생활·서비스", alias: [], learn: ["항공서비스 실무", "서비스 매너", "관광영어", "항공운송론"],
+    jobs: ["항공기 객실승무원", "승객 안내원(승무원)", "여행사 직원", "관광 가이드", "예약·발권 직원"] },
+  { name: "반려동물·동물보건", field: "생활·서비스", alias: [], learn: ["동물행동학", "동물간호", "반려동물 미용", "동물병원 실무"],
+    jobs: ["수의 테크니션(동물보건사)", "반려동물 관리사", "동물 조련사", "동물병원 보조원·실험동물 관리사", "동물 보호·관리원"] },
+];
+const majorOf = name => MAJOR_LINKS.find(m => m.name === name || (m.alias || []).includes(name));
+
+// DB가 로드되면 이름→직업, 직업→전공 역인덱스를 만든다
+function buildLinks() {
+  DB.byName = {}; DB.jobs.forEach(j => { DB.byName[j.n] = j; });
+  DB.majorsOfCode = {};
+  MAJOR_LINKS.forEach(m => {
+    m.codes = m.jobs.map(n => DB.byName[n]).filter(Boolean).map(j => j.c);
+    if (m.codes.length !== m.jobs.length) console.warn("[전공 연결] DB에서 못 찾은 직업:", m.name, m.jobs.filter(n => !DB.byName[n]));
+    m.codes.forEach(c => { (DB.majorsOfCode[c] = DB.majorsOfCode[c] || []).push(m.name); });
+  });
+  DB.curatedByCode = {};
+  Object.entries(CURATED_ONET).forEach(([name, code]) => { DB.curatedByCode[code] = name; });
+}
+
+// ── 공통 UI 조각 ──
+function jobCard(j, extra) {
+  const kr = krOf(j), gc = groupColor(j.g);
+  const ri = (j.ri || "")[0], rr = RIASEC.find(x => x.k === ri);
+  const grTxt = j.gr == null ? "" : `<span class="db-pill" style="color:${j.gr >= 5 ? "#4ade80" : j.gr < 0 ? "#f87171" : "#cbd5e1"}">📈 10년 ${j.gr > 0 ? "+" : ""}${j.gr}%</span>`;
+  return `<div class="jcard" onclick="navigate('dbdetail','${j.c}')" style="--gc:${gc}">
+    <div class="jcard-top">
+      <div class="jcard-ico">${groupIcon(j.g)}</div>
+      <div style="min-width:0">
+        <div class="jcard-name">${esc(j.n)}${DB.curatedByCode[j.c] ? ' <span class="jcard-star" title="학생용 심층 가이드가 있어요">⭐</span>' : ""}</div>
+        <div class="jcard-grp">${esc(j.g)}${j.ed ? " · " + esc(j.ed) : ""}</div>
+      </div>
+    </div>
+    <div class="jcard-desc">${esc(j.d)}</div>
+    ${extra ? `<div class="jcard-why">${extra}</div>` : ""}
+    <div class="db-card-row">
+      <span class="db-pill">💰 중위 ${fmtMan(kr && kr.p50)}</span>
+      ${grTxt}
+      ${rr ? `<span class="db-pill" style="color:${rr.c}">${rr.ko}</span>` : ""}
+    </div>
+  </div>`;
+}
+const needDb = () => (DB ? null : dbWaitView());
+
+// ═══════ 대시보드 ═══════
+let dashQ = "", dashRi = "", dashRiLimit = 12;
+
+function dashSearchRows(q) {
+  const ts = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if (!ts.length) return [];
+  const rows = DB.jobs.filter(j => {
+    const hay = [j.n, j.e, j.d, j.g, (krOf(j) || {}).name || ""].join(" ").toLowerCase();
+    return ts.every(t => hay.includes(t));
+  });
+  // 이름이 검색어로 시작 > 이름에 포함 > 설명에만 포함, 같은 순위면 짧은 이름 먼저
+  const rank = j => { const n = j.n.toLowerCase(); return n.startsWith(ts[0]) ? 0 : n.includes(ts[0]) ? 1 : 2; };
+  return rows.sort((a, b) => rank(a) - rank(b) || a.n.length - b.n.length);
+}
+
+function renderDashSearch() {
+  const el = document.getElementById("dashResults"), sec = document.getElementById("dashSections");
+  if (!el || !DB) return;
+  if (!dashQ.trim()) { el.innerHTML = ""; if (sec) sec.style.display = ""; return; }
+  if (sec) sec.style.display = "none";
+  const rows = dashSearchRows(dashQ);
+  el.innerHTML = `<div class="dash-h"><h3>🔍 "${esc(dashQ)}" 검색 결과 <span class="dash-cnt">${rows.length}개</span></h3>
+      <button class="link-btn" onclick="dashQ='';document.getElementById('searchBox').value='';renderDashSearch()">검색 지우기 ✕</button></div>
+    ${rows.length ? `<div class="jgrid">${rows.slice(0, 48).map(j => jobCard(j)).join("")}</div>
+      ${rows.length > 48 ? `<button class="db-more" onclick="navigate('db',{q:dashQ})">직업 DB에서 ${rows.length}개 모두 보기 →</button>` : ""}`
+      : `<div class="empty-state" style="padding:40px">찾는 직업이 없어요. 더 짧은 낱말(예: '간호', '데이터', '디자인')로 찾아보세요.</div>`}`;
+}
+
+function renderRiList() {
+  const el = document.getElementById("riList");
+  if (!el || !DB) return;
+  if (!dashRi) { el.innerHTML = `<div class="ri-hint">👆 위에서 나와 가장 닮은 문장을 하나 골라 보세요</div>`; return; }
+  const idx = RIASEC.findIndex(r => r.k === dashRi), r = RIASEC[idx];
+  const rows = DB.jobs.filter(j => (j.ri || "")[0] === dashRi).sort((a, b) => (b.ris[idx] || 0) - (a.ris[idx] || 0));
+  el.innerHTML = `<div class="dash-sub">${r.ko} 성향이 가장 강하게 나타나는 직업 <b>${rows.length}개</b> 중 대표 직업 (그 성향 점수 높은 순)</div>
+    <div class="jgrid">${rows.slice(0, dashRiLimit).map(j => jobCard(j)).join("")}</div>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      ${rows.length > dashRiLimit ? `<button class="db-more" style="margin:16px 0 0" onclick="dashRiLimit+=12;renderRiList()">더 보기</button>` : ""}
+      <button class="db-more" style="margin:16px 0 0" onclick="navigate('db',{ri:'${dashRi}'})">직업 DB에서 조건 더 걸어 보기 →</button>
+    </div>`;
+}
+function setDashRi(k) {
+  dashRi = dashRi === k ? "" : k; dashRiLimit = 12;
+  document.querySelectorAll(".ri-tile").forEach(b => b.classList.toggle("on", b.dataset.k === dashRi));
+  renderRiList();
+}
+
+function renderDashboard() {
+  const curated = JOBS.map(j => `<div class="mini-card" onclick="navigate('detail','${j.name}')">
+      <span class="mini-emoji">${j.emoji}</span><div><div class="mini-name">${j.name}</div><div class="mini-sub">${j.oneliner}</div></div></div>`).join("");
+  const total = DB ? DB.jobs.length : 923;
+
+  let dbSections = `<div class="empty-state" style="padding:32px">⏳ 직업 데이터 불러오는 중…</div>`, riSection = "";
+  if (DB) {
+    riSection = `
+      <section class="dash-sec" id="secInterest">
+        <div class="dash-h"><h3>🧩 나는 어떤 일을 할 때 신날까?</h3><span class="dash-note">흥미유형(홀랜드 RIASEC)으로 찾기</span></div>
+        <div class="ri-grid">
+          ${RIASEC.map(r => `<button class="ri-tile ${dashRi === r.k ? "on" : ""}" data-k="${r.k}" style="--rc:${r.c}" onclick="setDashRi('${r.k}')">
+              <div class="ri-say">"${RIASEC_KID[r.k].say}"</div>
+              <div class="ri-name">${r.ko} <span>${r.k}</span></div>
+              <div class="ri-ex">예: ${RIASEC_KID[r.k].ex}</div>
+            </button>`).join("")}
+        </div>
+        <div id="riList"></div>
+      </section>
+
+`;
+    const groups = DB.meta.groups.map(g => [g, DB.jobs.filter(j => j.g === g).length]);
+    const rising = DB.jobs.filter(j => j.gr != null && (j.emp || 0) >= 30000).sort((a, b) => b.gr - a.gr).slice(0, 8);
+    dbSections = `
+      <section class="dash-sec">
+        <div class="dash-h"><h3>🗂️ 분야별로 둘러보기</h3><span class="dash-note">${DB.meta.groups.length}개 직군</span></div>
+        <div class="grp-grid">
+          ${groups.map(([g, n]) => `<button class="grp-tile" style="--gc:${groupColor(g)}" onclick="navigate('db',{g:'${g}'})">
+              <span class="grp-ico">${groupIcon(g)}</span><span class="grp-name">${g}</span><span class="grp-n">${n}</span></button>`).join("")}
+        </div>
+      </section>
+
+      <section class="dash-sec">
+        <div class="dash-h"><h3>📈 앞으로 10년, 일자리가 빠르게 느는 직업</h3><span class="dash-note">미국 노동통계국(BLS) 2025–2035 전망 · 종사자 3만 명 이상</span></div>
+        <div class="jgrid">${rising.map(j => jobCard(j)).join("")}</div>
+      </section>`;
+  }
+
+  return `
+    <div class="container">
+      <div class="hero">
+        <h1 class="page-title">어떤 직업이 나를 기다리고 있을까?</h1>
+        <p class="page-subtitle">${total}개 직업을 공식 통계로 살펴보고, 지금 듣는 과목·가고 싶은 전공과 연결해 보세요</p>
+        <div class="hero-search">
+          <span>🔍</span>
+          <input id="searchBox" value="${esc(dashQ)}" placeholder="궁금한 직업을 검색해 보세요 (예: 간호, 데이터, 디자인, 경찰)" autocomplete="off" />
+        </div>
+        <div class="entry-grid">
+          <button class="entry" onclick="document.getElementById('secInterest')?.scrollIntoView({behavior:'smooth',block:'start'})"><span>🧩</span><b>흥미로 찾기</b><small>내가 좋아하는 활동에서 출발</small></button>
+          <button class="entry" onclick="navigate('subject')"><span>📐</span><b>과목으로 찾기</b><small>이 과목은 어디에 쓰일까?</small></button>
+          <button class="entry" onclick="navigate('major')"><span>🎓</span><b>전공으로 찾기</b><small>이 학과 나오면 무슨 일을?</small></button>
+          <button class="entry" onclick="navigate('db')"><span>🔎</span><b>조건으로 찾기</b><small>연봉·학력·전망으로 걸러 보기</small></button>
+        </div>
+      </div>
+
+      <div id="dashResults"></div>
+      <div id="dashSections">
+        ${riSection}
+        <section class="dash-sec">
+          <div class="dash-h"><h3>⭐ 심층 가이드가 있는 인기 직업</h3><span class="dash-note">하루 일과 · 적성 체크 · 진로 경로까지</span></div>
+          <div class="mini-grid">${curated}</div>
+        </section>
+        ${dbSections}
+      </div>
+    </div>`;
+}
+
+// ═══════ 과목 연결 ═══════
+function subjInit(data) {
+  let sel = ["수학"], note = "";
+  if (Array.isArray(data)) sel = data;
+  else if (typeof data === "string") {
+    if (SUBJ_BY_ID[data]) sel = [data];
+    else if (SUBJ_ALIAS[data]) { sel = SUBJ_ALIAS[data]; if (!sel.length) note = data; }
+  }
+  return { type: "subject", sel, mode: sel.length > 1 ? "any" : "all", g: "", ed: "", limit: 30, note };
+}
+function subjToggle(id) {
+  const p = currentPage, i = p.sel.indexOf(id);
+  if (i >= 0) p.sel.splice(i, 1); else { p.sel.push(id); if (p.sel.length > 3) p.sel.shift(); }
+  p.limit = 30; p.note = "";
+  rerender();
+}
+function subjSet(k, v) { currentPage[k] = v; currentPage.limit = 30; rerender(); }
+function rerender() { document.getElementById("app").innerHTML = pageHtml(); bindEvents(); }
+
+function subjectRows(p) {
+  const sels = p.sel.map(id => SUBJ_BY_ID[id]).filter(Boolean);
+  if (!sels.length) return [];
+  const rows = [];
+  DB.jobs.forEach(j => {
+    if (p.g && j.g !== p.g) return;
+    if (p.ed && j.ed !== p.ed) return;
+    const links = subjectsOfJob(j).filter(x => sels.includes(x.s));
+    if (!links.length) return;
+    if (p.mode === "all" && links.length < sels.length) return;
+    rows.push({ j, links, score: links.reduce((t, x) => t + x.v, 0) });
+  });
+  return rows.sort((a, b) => b.links.length - a.links.length || b.score - a.score);
+}
+
+function renderSubjectPage() {
+  const wait = needDb(); if (wait) return wait;
+  const p = currentPage, sels = p.sel.map(id => SUBJ_BY_ID[id]).filter(Boolean);
+  const rows = subjectRows(p);
+  const sel = (key, opts, all) => `<select onchange="subjSet('${key}',this.value)"><option value="">${all}</option>${opts.map(o => `<option ${p[key] === o ? "selected" : ""}>${esc(o)}</option>`).join("")}</select>`;
+  return `
+    <div class="container">
+      <div class="hero" style="padding-bottom:8px">
+        <h2 class="page-title" style="font-size:26px">📐 "이 과목, 어디에 쓰여요?"</h2>
+        <p class="page-subtitle">좋아하거나 잘하는 과목을 <b>1~3개</b> 골라 보세요. 그 과목의 지식이 <b>실제로 중요한</b> 직업을 찾아 드려요.</p>
+      </div>
+      <div class="subj-chips">
+        ${SUBJECT_LINKS.map(s => { const on = p.sel.includes(s.id);
+          return `<button class="subj-chip ${on ? "on" : ""}" style="--sc:${s.color}" onclick="subjToggle('${s.id}')">${s.icon} ${s.id}</button>`; }).join("")}
+      </div>
+      ${p.note ? `<div class="callout">💡 <b>${esc(p.note)}</b>은(는) 이 자료에서 따로 연결되지 않아요. ${p.note === "영어" ? ENGLISH_NOTE : "다른 과목을 골라 보세요."}</div>` : ""}
+      ${sels.length ? `<div class="subj-info-grid">
+        ${sels.map(s => `<div class="subj-info" style="--sc:${s.color}">
+          <div class="subj-info-h"><span>${s.icon}</span><b>${s.id}</b></div>
+          <div class="subj-info-d">${s.desc}</div>
+          <div class="subj-info-l">고등학교에서 들을 수 있는 과목</div>
+          <div class="db-tags" style="margin:0">${s.courses.map(c => `<span class="db-tag" style="background:${s.color}1f;color:#e2e8f0">${c}</span>`).join("")}</div>
+          <div class="subj-info-k">연결 기준: 직업 조사의 '${s.kn.join("', '")}' 지식</div>
+        </div>`).join("")}
+      </div>` : ""}
+      ${sels.length ? `
+      <div class="subj-bar">
+        <div class="subj-bar-l"><b>${rows.length}</b>개 직업
+          ${sels.length > 1 ? `<div class="db-seg" style="margin:0 0 0 10px">
+            <button class="${p.mode === "all" ? "on" : ""}" onclick="subjSet('mode','all')">모두 필요한 직업</button>
+            <button class="${p.mode === "any" ? "on" : ""}" onclick="subjSet('mode','any')">하나라도 필요한 직업</button></div>` : ""}
+        </div>
+        <div class="subj-bar-r">${sel("g", DB.meta.groups, "모든 직군")}${sel("ed", DB.meta.edu_order, "모든 시작 학력")}</div>
+      </div>
+      ${rows.length ? `<div class="jgrid">${rows.slice(0, p.limit).map(r => jobCard(r.j,
+          r.links.map(x => `<span class="why" style="--sc:${x.s.color}">${x.s.icon} ${x.s.id} <b>${x.v.toFixed(1)}</b></span>`).join(""))).join("")}</div>
+        ${rows.length > p.limit ? `<button class="db-more" onclick="currentPage.limit+=30;rerender()">더 보기 (${rows.length - p.limit}개 남음)</button>` : ""}`
+        : `<div class="empty-state" style="padding:40px">조건에 맞는 직업이 없어요. '하나라도 필요한 직업'으로 바꾸거나 직군·학력 조건을 풀어 보세요.</div>`}`
+      : `<div class="empty-state" style="padding:40px">위에서 과목을 하나 이상 골라 주세요</div>`}
+      <div class="callout" style="margin-top:28px">
+        <b>📏 이렇게 연결했어요</b><br>
+        미국 노동부 O*NET이 실제 종사자들에게 "이 일에 어떤 지식이 얼마나 중요한가?"를 물어 1~5점으로 정리한 자료에서,
+        직업마다 <b>가장 중요한 지식 6가지</b> 중 과목과 관련된 지식이 <b>${KN_MIN.toFixed(1)}점 이상</b>이면 연결했어요. 카드의 숫자가 그 중요도예요.<br>
+        <span style="color:#94a3b8">${ENGLISH_NOTE}</span>
+      </div>
+    </div>`;
+}
+const ENGLISH_NOTE = "영어는 왜 목록에 없을까요? 이 조사는 미국에서 한 것이라 '외국어' 지식이 영어가 아닌 다른 언어를 뜻해요. 한국에서는 대부분의 전문직이 영어 자료를 읽기 때문에, 영어는 거의 모든 직업의 기본기라고 생각하면 돼요.";
+
+// ═══════ 전공 탐색 ═══════
+function majorInit(data) {
+  const m = (data && majorOf(data)) || MAJOR_LINKS.find(x => x.name === "컴퓨터공학·소프트웨어");
+  return { type: "major", selected: m.name, field: m.field };
+}
+function majorPick(name) { const m = majorOf(name); currentPage.selected = m.name; currentPage.field = m.field; rerender(); document.getElementById("majorDetail")?.scrollIntoView({ behavior: "smooth", block: "start" }); }
+function majorField(f) { currentPage.field = f; currentPage.selected = MAJOR_LINKS.find(m => m.field === f).name; rerender(); }
+
+function renderMajorPage() {
+  const wait = needDb(); if (wait) return wait;
+  const p = currentPage, m = majorOf(p.selected), fld = MAJOR_FIELDS.find(f => f.id === p.field) || MAJOR_FIELDS[0];
+  const jobs = m.codes.map(c => DB.byCode[c]);
+  // 이 전공 직업들에서 중요한 지식 → 추천 고교 과목 (직업 수 기준)
+  const subjCount = {};
+  jobs.forEach(j => subjectsOfJob(j).forEach(x => { subjCount[x.s.id] = (subjCount[x.s.id] || 0) + 1; }));
+  const recSubj = Object.entries(subjCount).sort((a, b) => b[1] - a[1]).slice(0, 4);
+  const meds = jobs.map(j => (krOf(j) || {}).p50).filter(Boolean);
+  const edCnt = {}; jobs.forEach(j => { if (j.ed) edCnt[j.ed] = (edCnt[j.ed] || 0) + 1; });
+  const topEd = Object.entries(edCnt).sort((a, b) => b[1] - a[1])[0];
+
+  return `
+    <div class="container">
+      <div class="hero" style="padding-bottom:8px">
+        <h2 class="page-title" style="font-size:26px">🎓 "이 학과 나오면 무슨 일을 해요?"</h2>
+        <p class="page-subtitle">계열과 전공을 고르면 이어지는 직업, 그리고 <b>고등학교에서 미리 들어 두면 좋은 과목</b>을 보여 드려요.</p>
+      </div>
+      <div class="field-tabs">
+        ${MAJOR_FIELDS.map(f => `<button class="field-tab ${f.id === p.field ? "on" : ""}" style="--fc:${f.color}" onclick="majorField('${f.id}')">${f.icon} ${f.id}</button>`).join("")}
+      </div>
+      <div class="major-chips">
+        ${MAJOR_LINKS.filter(x => x.field === p.field).map(x => `<button class="major-chip ${x.name === m.name ? "on" : ""}" style="--fc:${fld.color}" onclick="majorPick('${x.name}')">${x.name}</button>`).join("")}
+      </div>
+
+      <div id="majorDetail" class="major-head" style="--fc:${fld.color}">
+        <div class="major-head-l">
+          <div class="major-field">${fld.icon} ${fld.id} 계열</div>
+          <h3>${m.name}</h3>
+          <div class="major-stats">
+            <span>💼 이어지는 직업 <b>${jobs.length}</b>개</span>
+            ${meds.length ? `<span>💰 한국 중위연봉 <b>${fmtMan(Math.min(...meds))} ~ ${fmtMan(Math.max(...meds))}</b></span>` : ""}
+            ${topEd ? `<span>🎓 많이 요구되는 시작 학력 <b>${esc(topEd[0])}</b></span>` : ""}
+          </div>
+        </div>
+      </div>
+
+      <div class="major-two">
+        <div class="panel">
+          <h3 class="section-title">📖 대학에서 배우는 것 (예시)</h3>
+          <div class="db-tags" style="margin:0">${m.learn.map(s => `<span class="db-tag">${s}</span>`).join("")}</div>
+        </div>
+        <div class="panel">
+          <h3 class="section-title">📚 고등학교에서 준비하면 좋은 과목</h3>
+          ${recSubj.length ? recSubj.map(([id, n]) => { const s = SUBJ_BY_ID[id];
+            return `<div class="rec-subj" style="--sc:${s.color}" onclick="navigate('subject','${id}')">
+              <div class="rec-subj-h"><span>${s.icon} <b>${id}</b></span><span class="rec-subj-n">이 전공 직업 ${n}/${jobs.length}개에서 중요</span></div>
+              <div class="rec-subj-c">${s.courses.slice(0, 4).join(" · ")}</div></div>`; }).join("")
+            : `<div class="db-note">연결된 과목 자료가 없어요</div>`}
+          <div class="db-note">※ 이어지는 직업들이 '중요하다'고 답한 지식으로 계산했어요. 대학별 권장 과목은 입시 나침반에서 꼭 확인하세요.</div>
+        </div>
+      </div>
+
+      <h3 class="section-title" style="margin-top:28px">💼 ${m.name} 전공에서 이어지는 직업</h3>
+      <div class="jgrid">${jobs.map(j => jobCard(j)).join("")}</div>
+      <div class="callout" style="margin-top:24px">💡 여기 직업은 이 전공과 <b>가장 직접적으로</b> 이어지는 예시예요. 같은 전공에서도 훨씬 다양한 길이 있고,
+        다른 전공에서 같은 직업으로 가기도 해요. 관심 있는 직업을 눌러 '필요한 역량'을 보고, 비슷한 직업도 함께 찾아보세요.</div>
+    </div>`;
+}
+
+// ═══════ 직업 상세에 붙는 '나와 연결' 패널 ═══════
+function similarJobs(j, n) {
+  const d = (a, b) => a.ris.reduce((t, v, i) => t + ((v || 0) - (b.ris[i] || 0)) ** 2, 0);
+  const kn = new Set(j.kn.map(x => x[0]));
+  return DB.jobs.filter(x => x.c !== j.c && x.n !== j.n)
+    .map(x => ({ x, s: d(j, x) - x.kn.filter(k => kn.has(k[0])).length * 0.8 - (x.g === j.g ? 1.5 : 0) }))
+    .sort((a, b) => a.s - b.s).slice(0, n).map(o => o.x);
+}
+function renderConnectPanel(j) {
+  const subs = subjectsOfJob(j), majors = DB.majorsOfCode[j.c] || [], cur = DB.curatedByCode[j.c];
+  return `
+    ${cur ? `<div class="db-banner" style="margin:0 0 16px;max-width:none" onclick="navigate('detail','${cur}')">
+      <span style="font-size:22px">⭐</span>
+      <div style="flex:1"><div style="font-weight:700;font-size:14px;color:#f1f5f9">학생용 심층 가이드 보기</div>
+      <div style="font-size:12px;color:#94a3b8;margin-top:2px">하루 일과 · 적성 체크리스트 · 미래 전망 · 진로 경로</div></div>
+      <span style="color:#60a5fa;font-weight:700;font-size:13px">→</span></div>` : ""}
+    <div class="panel" style="margin-bottom:16px">
+      <h3 class="section-title">🧭 나와 연결해 보기</h3>
+      <div class="db-two">
+        <div>
+          <h4 class="section-title" style="font-size:14px">📚 고등학교에서 도움이 되는 과목</h4>
+          ${subs.length ? subs.map(x => `<div class="rec-subj" style="--sc:${x.s.color}" onclick="navigate('subject','${x.s.id}')">
+              <div class="rec-subj-h"><span>${x.s.icon} <b>${x.s.id}</b></span><span class="rec-subj-n">'${esc(x.kn)}' 중요도 ${x.v.toFixed(1)}/5</span></div>
+              <div class="rec-subj-c">${x.s.courses.slice(0, 4).join(" · ")}</div></div>`).join("")
+            : `<div class="db-note">특정 교과 지식보다 현장 경험·실무 역량이 더 중요한 직업이에요. 아래 '필요한 역량'을 참고하세요.</div>`}
+        </div>
+        <div>
+          <h4 class="section-title" style="font-size:14px">🎓 관련 대학 전공</h4>
+          ${majors.length ? `<div style="display:flex;gap:8px;flex-wrap:wrap">${majors.map(mn => `<button class="major-chip on" style="--fc:#a78bfa" onclick="navigate('major','${mn}')">${mn}</button>`).join("")}</div>`
+            : `<div class="db-note">전공 연결 예시가 아직 없어요. 보통 시작 학력은 <b>${esc(j.ed || "-")}</b>이에요.</div>`}
+          <h4 class="section-title" style="font-size:14px;margin-top:18px">🔗 비슷한 직업</h4>
+          <div style="display:flex;gap:6px;flex-wrap:wrap">${similarJobs(j, 6).map(x => `<button class="sim-chip" onclick="navigate('dbdetail','${x.c}')">${groupIcon(x.g)} ${esc(x.n)}</button>`).join("")}</div>
+        </div>
+      </div>
+    </div>`;
+}
+
 // 초기 렌더
 render();
+loadDb();
 </script>
 </body>
 </html>
