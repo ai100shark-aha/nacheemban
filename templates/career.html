@@ -365,7 +365,7 @@ details.db-en li{color:var(--n-ink2);font-size:13px;line-height:1.6;margin:0 0 4
 .jcard-desc{font-size:13px;color:var(--n-ink2);line-height:1.55;margin:10px 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .jcard-why{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
 .why{font-size:13px;padding:3px 8px;border-radius:6px;color:var(--n-ink);background:color-mix(in srgb,var(--sc) 22%,transparent)}
-.why b{color:var(--n-sea-ink)}
+.why b{color:var(--n-ink)}
 .ri-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .ri-tile{text-align:left;padding:14px 16px;border-radius:14px;background:var(--n-surface);border:1px solid var(--n-line);color:var(--n-ink);transition:all .2s}
 .ri-tile:hover{border-color:var(--rc)}
@@ -414,7 +414,7 @@ details.db-en li{color:var(--n-ink2);font-size:13px;line-height:1.6;margin:0 0 4
 .rec-subj-n{font-size:13px;color:var(--n-ink2);white-space:nowrap}
 .rec-subj-c{font-size:13px;color:var(--n-ink2);margin-top:3px}
 .sim-chip{padding:6px 10px;border-radius:8px;font-size:13px;border:1px solid var(--n-line);background:var(--n-surface);color:var(--n-ink)}
-.sim-chip:hover{border-color:var(--n-sea);color:var(--n-sea-ink)}
+.sim-chip:hover{border-color:var(--n-sea);color:var(--n-sea)}
 @media (max-width:768px){
   .entry-grid{grid-template-columns:1fr 1fr}
   .ri-grid{grid-template-columns:1fr 1fr}
@@ -440,7 +440,7 @@ details.db-en li{color:var(--n-ink2);font-size:13px;line-height:1.6;margin:0 0 4
 .pstep-line{flex:1;width:2px;background:color-mix(in srgb,var(--gc) 40%,transparent);margin:4px 0}
 .pstep-card{flex:1;min-width:0;background:var(--n-surface);border:1px solid var(--n-line);border-radius:14px;padding:16px 18px;margin-bottom:14px}
 .pstep-h{font-size:15px;font-weight:800;color:var(--n-ink);margin-bottom:10px}
-.pstep-t{font-size:13px;color:var(--n-ink);line-height:1.7}.pstep-t b{color:var(--n-sea-ink)}
+.pstep-t{font-size:13px;color:var(--n-ink);line-height:1.7}.pstep-t b{color:var(--n-ink);font-weight:800}
 .pstep-l{font-size:13px;color:var(--n-ink2);font-weight:700;margin:10px 0 6px}
 @media (max-width:768px){.path-head{flex-wrap:wrap}.pstep{gap:10px}}
 
@@ -1032,11 +1032,12 @@ function dbPathHtml(j) {
        ${j.tc.length ? `<div class="pstep-l">현장에서 쓰는 도구</div><div class="db-tags" style="margin:0">${j.tc.slice(0, 5).map(s => `<span class="db-tag" style="background:color-mix(in srgb,var(--n-ok) 14%,transparent);color:var(--n-ink)">${esc(s)}</span>`).join("")}</div>` : ""}`)}
     ${step(4, "💼", "첫 일자리",
       `<div class="pstep-t"><b>${esc(j.n)}</b>(으)로 일을 시작해요.
-       ${first ? `<br>한국에서 이 분류 경력 <b>${esc(first[0])}</b>의 중위 연봉은 <b>${fmtMan(first[1])}</b>이에요.` : kr ? `<br>한국 이 분류 전체 중위 연봉은 <b>${fmtMan(kr.p50)}</b>이에요.` : ""}</div>`)}
+       ${first && first[1] != null ? `<br>한국에서 이 분류 경력 <b>${esc(first[0])}</b>의 중위 연봉은 <b>${fmtMan(first[1])}</b>이에요.` : kr && kr.p50 ? `<br>한국 이 분류 전체 중위 연봉은 <b>${fmtMan(kr.p50)}</b>이에요.` : `<br><span class="db-note">한국 연봉 자료 없음</span>`}</div>`)}
     ${step(5, "📈", "성장 · 미래",
       `<div class="pstep-t">
-       ${last && first && last !== first ? `경력 <b>${esc(last[0])}</b>이 되면 중위 연봉이 <b>${fmtMan(last[1])}</b> 정도예요.<br>` : ""}
-       ${j.gr != null ? `미국에서는 앞으로 10년 동안 일자리가 <b>${j.gr > 0 ? "+" : ""}${j.gr}%</b> (${esc(j.ol || "")}) 변할 것으로 봐요.` : ""}</div>
+       ${last && first && last !== first && last[1] != null ? `경력 <b>${esc(last[0])}</b>이 되면 중위 연봉이 <b>${fmtMan(last[1])}</b> 정도예요.<br>` : ""}
+       ${j.gr != null ? `미국에서는 앞으로 10년 동안 일자리가 <b>${j.gr > 0 ? "+" : ""}${j.gr}%</b> (${esc(j.ol || "")}) 변할 것으로 봐요.` : ""}
+       ${!(last && first && last !== first && last[1] != null) && j.gr == null ? `<span class="db-note">경력별 연봉·일자리 전망 자료 없음</span>` : ""}</div>
        <div class="pstep-l" style="margin-top:10px">함께 살펴볼 만한 비슷한 직업</div>
        <div style="display:flex;gap:6px;flex-wrap:wrap">${similarJobs(j, 5).map(x => `<button class="sim-chip" onclick="pathPick('${x.c}')">${groupIcon(x.g)} ${esc(x.n)}</button>`).join("")}</div>`, true)}
     <p class="db-note" style="text-align:center">※ 연봉은 워크피디아 한국 직업분류 기준(같은 분류 직업은 같은 값), 학력·스킬·전망은 미국 O*NET·BLS 자료예요. 실제 경로는 사람마다 다양해요.</p>`;
